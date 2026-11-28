@@ -103,6 +103,8 @@ def camera(im, t, dur, z0=1.0, z1=1.05, pan=(0, 0)):
     w, h = im.width / z, im.height / z
     cx = im.width / 2 + pan[0] * f
     cy = im.height / 2 + pan[1] * f
+    cx = min(max(cx, w / 2), im.width - w / 2)
+    cy = min(max(cy, h / 2), im.height - h / 2)
     box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
     return im.resize((W, H), Image.BILINEAR, box=box)
 
