@@ -17,3 +17,11 @@
 
 متطلبات: ffmpeg، Pillow مع raqm، numpy، node + world-atlas + topojson-client، خطوط Cairo/IBM Plex Sans Arabic/Oswald
 (من github.com/google/fonts).
+
+## محرّك القوالب (ard/tpl) — أسبوع 2–8 ديسمبر 2026
+- قوالب متعددة الثيمات: `cold` (أرشيف الحرب الباردة، انتقال مسح)، `hazard` (إنذار إشعاعي، انتقال تشويش)، `night` (رؤية ليلية، انتقال دائري).
+- كل حلقة = ملف في `eps/<id>.py` فيه `SEGS = [(نص, (نوع_المشهد, معاملات))]` + ملحق اختياري `eps/<id>_extra.py`.
+- أنواع المشاهد: title, text, date, map, photo, stat, figure, vs, flags, timeline, icons, list, quote, bars, chart, reactor, cycle, gauge, nightsky.
+- الصور: سير عمل `ard-img` يجلب صوراً حرّة الترخيص من Wikimedia Commons إلى فرع `ard-img` (الشبكة في بيئة العمل محظورة على ويكيميديا). لا صور فوتوغرافية لشخصيات عامة — بطاقات ظلّية فقط.
+- التشغيل: `python3 render.py <id> all && python3 shorts.py <id> all && python3 meta.py <id>`.
+- الخطوط في `fonts/` مدمجة (عربي+لاتيني) من fontsource؛ خريطة الدول `countries.json` تُولَّد من world-atlas (countries-10m).
