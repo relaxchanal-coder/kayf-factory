@@ -1,0 +1,21 @@
+name: ard-img
+on:
+  push:
+    branches: [ard]
+    paths: ['ard/img/*.json', 'ard/img.py']
+jobs:
+  img:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - name: existing images
+        run: |
+          git fetch -q --depth 1 origin ard-img && git worktree add -q pub origin/ard-img || (git worktree add -q --detach pub && cd pub && git checkout -q --orphan ard-img && git rm -rfq . )
+          mkdir -p imgout && cp -r pub/* imgout/ 2>/dev/null || true
+      - run: python ard/img.py
+      - name: publish
+        run: |
+          git config --global user.name ard-bot; git config --global user.email ard-bot@users.noreply.github.com
+          cp -r imgout/* pub/
+          cd pub && git add -A && (git commit -qm "ard images" && git push -q origin HEAD:ard-img) || echo nothing
