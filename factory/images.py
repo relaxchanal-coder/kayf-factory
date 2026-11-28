@@ -16,8 +16,25 @@ import urllib.request
 
 UA = {"User-Agent": "KayfFactory/1.0 (https://github.com/relaxchanal-coder/kayf-factory; educational videos)"}
 OK_LIC = ("public domain", "pd", "cc0", "cc by", "cc-by")
-BAD = re.compile(r"(logo|icon|flag|map of|diagram|chart|svg|coat of arms|signature|nude|corpse|dead|blood|wound|"
-                 r"victim|weapon|gun|portrait of|selfie)", re.I)
+BAD = re.compile(r"(logo|icon|flag|map of|diagram|chart|svg|coat of arms|signature|nude|naked|nudity|corpse|dead|"
+                 r"blood|wound|victim|weapon|gun|portrait of|selfie|penis|foreskin|glans|vagin|vulva|genital|"
+                 r"breast|nipple|buttock|anus|anal|rectum|sex|erotic|porn|lingerie|underwear|bikini|topless|"
+                 r"circumcis|testic|scrotum|urolog|gynec|surgery|surgical|autopsy|cadaver|dissect|lesion|tumou?r|"
+                 r"cancer|disease|infect|injur|abuse|body part|anatom|patient|operation|execution|war\b)", re.I)
+# مواضيع الجسم والطب: لا نجلب صوراً حقيقية أصلاً (الرمز أأمن)
+BAD_QUERY = re.compile(r"(human|body|skin|blood|cell|organ|anatom|medical|hospital|patient|brain|bone|vaccine|"
+                       r"immune|virus|bacteria|germ|disease|surgery|x-ray|xray|mri|tooth|teeth|eye|ear\b|heart)", re.I)
+STOP = {"with", "from", "close", "view", "inside", "detail", "photo", "image", "picture", "modern", "the", "and"}
+
+
+def _relevant(query, text):
+    """نصف كلمات البحث المهمة على الأقل يجب أن تظهر في عنوان/وصف الصورة."""
+    ws = [w for w in re.findall(r"[a-z]+", query.lower()) if len(w) > 3 and w not in STOP]
+    if not ws:
+        return True
+    t = text.lower()
+    hit = sum(1 for w in ws if w in t or w.rstrip("s") in t)
+    return hit >= max(1, (len(ws) + 1) // 2)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "out", "_img")
 
@@ -54,7 +71,11 @@ def _commons(query):
             continue
         if not any(x in lic.lower() for x in OK_LIC):
             continue
-        if not query.startswith("File:") and BAD.search(title + " " + _strip(m.get("ImageDescription", {}).get("value"))[:200]):
+        desc = _strip(m.get("ImageDescription", {}).get("value"))[:300]
+        cats = _strip(m.get("Categories", {}).get("value"))
+        if BAD.search(title + " " + desc + " " + cats) or str(m.get("Restrictions", {}).get("value", "")).strip():
+            continue
+        if not query.startswith("File:") and not _relevant(query, title + " " + desc):
             continue
         if ii.get("width", 1) / max(1, ii.get("height", 1)) < 0.6:  # صور طويلة جداً لا تناسب الإطار
             continue
@@ -83,8 +104,11 @@ def fetch(query):
     """يرجع (مسار الملف المحلي، معلومات النسب) أو (None, None)."""
     if not query or os.environ.get("KAYF_IMAGES", "1") != "1":
         return None, None
+    if BAD_QUERY.search(query) and not query.startswith("File:"):
+        print("🚫 بدون صورة (موضوع جسم/طب):", query)
+        return None, None
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.md5(query.encode()).hexdigest()[:12]
+    key = "v2" + hashlib.md5(query.encode()).hexdigest()[:12]
     meta_p = os.path.join(CACHE, key + ".json")
     if os.path.exists(meta_p):
         info = json.load(open(meta_p, encoding="utf-8"))

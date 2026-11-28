@@ -40,6 +40,73 @@ document.documentElement.style.setProperty('--gborder', LIGHT?rgb(PAL.fg,.10):'r
 document.documentElement.style.setProperty('--gshadow', LIGHT?'0 20px 60px rgba(20,30,60,.16)':'0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14)');
 const FG=rgb(PAL.fg), ACC=rgb(PAL.acc), ACC2=rgb(PAL.acc2), MUTED=rgb(PAL.fg,.72);
 
+// ---------- القالب (template) ----------
+// glass زجاجي | flat مسطّح بظلال صلبة | neon نيون متوهج | comic كوميكس بحدود سميكة
+// blueprint مخطط هندسي | paper أوراق ملصقة
+const TPL=S.template||'glass';
+const OL='#15141d';
+const mixc=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+const CARD_LIGHT = TPL==='comic'||TPL==='paper' ? true : LIGHT;
+const CF = CARD_LIGHT&&!LIGHT ? '#1d1b26' : FG;                 // لون النص داخل البطاقات
+const CM = CARD_LIGHT&&!LIGHT ? 'rgba(29,27,38,.72)' : MUTED;
+const ACCC = CARD_LIGHT&&!LIGHT ? rgb(mixc(PAL.acc,[0,0,0],.38)) : ACC;  // مميز مقروء على بطاقة فاتحة
+const ACC2C = CARD_LIGHT&&!LIGHT ? rgb(mixc(PAL.acc2,[0,0,0],.38)) : ACC2;
+const INK=rgb(PAL.ink);
+if(TPL==='blueprint') document.documentElement.style.setProperty('--rad','0px');
+function cardSkin(){
+  switch(TPL){
+    case 'flat': return `background:${LIGHT?'#fff':rgb(mixc(PAL.bg2,[255,255,255],.10))};border:none;box-shadow:${12*U}px ${12*U}px 0 ${ACC};border-radius:${R*.45}px;`;
+    case 'neon': return `background:${rgb(PAL.bg1,.55)};border:${3*U}px solid ${ACC};box-shadow:0 0 ${18*U}px ${rgb(PAL.acc,.85)}, 0 0 ${48*U}px ${rgb(PAL.acc,.35)}, inset 0 0 ${24*U}px ${rgb(PAL.acc,.25)};border-radius:${R*.6}px;`;
+    case 'comic': return `background:#fffdf5;border:${5*U}px solid ${OL};box-shadow:${11*U}px ${11*U}px 0 ${OL};border-radius:${12*U}px;`;
+    case 'blueprint': return `background:${rgb(PAL.acc,.07)};border:${2.5*U}px dashed ${rgb(PAL.acc,.85)};box-shadow:none;border-radius:0;`;
+    case 'paper': return `background:#fffaf0;border:none;box-shadow:0 ${16*U}px ${38*U}px rgba(0,0,0,.30);border-radius:${4*U}px;`;
+  }
+  return '';
+}
+function cardDeco(){
+  if(TPL==='paper') return `<div class="a" style="left:50%;top:${-20*U}px;width:${170*U}px;height:${42*U}px;margin-left:${-85*U}px;background:${rgb(PAL.acc2,.6)};transform:rotate(-3deg);box-shadow:0 ${2*U}px ${6*U}px rgba(0,0,0,.15)"></div>`;
+  if(TPL==='blueprint'){const L=34*U,b=5*U,o=-9*U;
+    return [['left','top'],['right','top'],['left','bottom'],['right','bottom']].map(([x,y])=>`<div class="a" style="${x}:${o}px;${y}:${o}px;width:${L}px;height:${L}px;border-${x}:${b}px solid ${ACC};border-${y}:${b}px solid ${ACC}"></div>`).join('');}
+  return '';
+}
+function tilt(x,y){ // ميلان خفيف ثابت لكل بطاقة (أوراق/كوميكس)
+  if(TPL!=='paper'&&TPL!=='comic') return 0;
+  const s=Math.sin(x*.013+y*.021)*(TPL==='paper'?1.8:1.1); return s;
+}
+// شارات (هل تعلم، أرقام الخطوات، VS)
+function badgeSkin(){
+  switch(TPL){
+    case 'neon': return `background:${rgb(PAL.bg1,.7)};border:${3*U}px solid ${ACC};box-shadow:0 0 ${20*U}px ${ACC};color:${ACC};text-shadow:0 0 ${12*U}px ${ACC};`;
+    case 'comic': return `background:${ACC2};border:${5*U}px solid ${OL};box-shadow:${7*U}px ${7*U}px 0 ${OL};color:${OL};`;
+    case 'blueprint': return `background:${rgb(PAL.bg1,.85)};border:${3*U}px solid ${ACC};box-shadow:none;color:${ACC};border-radius:0;`;
+    case 'flat': return `background:${ACC};box-shadow:${7*U}px ${7*U}px 0 ${ACC2};color:${INK};`;
+    case 'paper': return `background:${ACC};box-shadow:0 ${6*U}px ${16*U}px rgba(0,0,0,.25);color:${INK};`;
+  }
+  return `background:linear-gradient(135deg,${ACC},${ACC2});box-shadow:0 ${8*U}px ${36*U}px ${rgb(PAL.acc,.5)};color:${INK};`;
+}
+// دائرة أيقونة صغيرة (مخطط التدفق)
+function dotSkin(s){
+  switch(TPL){
+    case 'neon': return `background:${rgb(PAL.bg1,.6)};border:${3*U}px solid ${ACC};box-shadow:0 0 ${24*U}px ${ACC}, inset 0 0 ${18*U}px ${rgb(PAL.acc,.4)};`;
+    case 'comic': return `background:#fffdf5;border:${5*U}px solid ${OL};box-shadow:${7*U}px ${7*U}px 0 ${OL};`;
+    case 'blueprint': return `background:${rgb(PAL.bg1,.6)};border:${3*U}px dashed ${ACC};border-radius:0;`;
+    case 'flat': return `background:${LIGHT?'#fff':rgb(mixc(PAL.bg2,[255,255,255],.12))};box-shadow:${8*U}px ${8*U}px 0 ${ACC};`;
+    case 'paper': return `background:#fffaf0;box-shadow:0 ${8*U}px ${20*U}px rgba(0,0,0,.28);`;
+  }
+  return `background:${LIGHT?'#fff':'rgba(255,255,255,.07)'};border:${3*U}px solid ${rgb(PAL.acc,.7)};box-shadow:0 0 ${30*U}px ${rgb(PAL.acc,.45)};`;
+}
+// تنسيق كلمات العنوان الكبير
+function headWordCSS(){
+  switch(TPL){
+    case 'flat': return `background:${ACC};color:${INK};padding:0 ${14*U}px;margin:${5*U}px ${3*U}px;border-radius:${10*U}px;box-shadow:${6*U}px ${6*U}px 0 ${ACC2};`;
+    case 'neon': return `color:#fff;text-shadow:0 0 ${10*U}px ${ACC},0 0 ${26*U}px ${ACC},0 0 ${50*U}px ${ACC};`;
+    case 'comic': return `color:${ACC2};-webkit-text-stroke:${5*U}px ${OL};paint-order:stroke fill;text-shadow:${6*U}px ${6*U}px 0 ${OL};`;
+    case 'paper': return `background:linear-gradient(transparent 58%,${rgb(PAL.acc2,.55)} 58%,${rgb(PAL.acc2,.55)} 92%,transparent 92%);padding:0 ${6*U}px;`;
+    case 'blueprint': return `letter-spacing:${1*U}px;`;
+  }
+  return '';
+}
+
 // ---------- أدوات ----------
 function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -102,14 +169,235 @@ function drawBG(t, warp){
       const c=[PAL.acc,PAL.acc2,PAL.bg2][o.c];const q=cx.createRadialGradient(x,y,0,x,y,o.r);
       q.addColorStop(0,rgb(c,LIGHT?.22:.28));q.addColorStop(1,rgb(c,0));cx.fillStyle=q;cx.fillRect(0,0,W,H);}
   }
+  drawTplBG(t);
   const v=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.75);
   v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,LIGHT?'rgba(0,0,0,.08)':'rgba(0,0,0,.55)');
   cx.fillStyle=v;cx.fillRect(0,0,W,H);
 }
 
+// زخارف الخلفية الخاصة بكل قالب
+const SHAPES=[]; {const r2=rng((D.seed||7)+99); for(let i=0;i<7;i++) SHAPES.push({x:r2()*W,y:r2()*H,s:(90+r2()*170)*U,k:i%3,p:r2()*6.28,v:(r2()-.5)*.3,c:i%2});}
+const SPECK=[]; {const r3=rng((D.seed||7)+7); for(let i=0;i<500;i++) SPECK.push([r3()*W,r3()*H,r3()]);}
+function drawTplBG(t){
+  if(TPL==='blueprint'){
+    const g1=40*U, off=(t*6*U)%g1;
+    cx.lineWidth=Math.max(1,U); cx.strokeStyle=rgb(PAL.acc,.07);
+    cx.beginPath(); for(let x=-g1+off;x<W;x+=g1){cx.moveTo(x,0);cx.lineTo(x,H);} for(let y=-g1+off;y<H;y+=g1){cx.moveTo(0,y);cx.lineTo(W,y);} cx.stroke();
+    cx.strokeStyle=rgb(PAL.acc,.16); cx.lineWidth=Math.max(1,1.6*U);
+    cx.beginPath(); for(let x=-g1*5+off;x<W;x+=g1*5){cx.moveTo(x,0);cx.lineTo(x,H);} for(let y=-g1*5+off;y<H;y+=g1*5){cx.moveTo(0,y);cx.lineTo(W,y);} cx.stroke();
+  } else if(TPL==='neon'){
+    cx.fillStyle='rgba(0,0,0,.18)'; for(let y=0;y<H;y+=6*U) cx.fillRect(0,y,W,2*U);
+    // أفق متوهج
+    const y0=H*(P?.86:.9); const q=cx.createLinearGradient(0,y0-160*U,0,H); q.addColorStop(0,rgb(PAL.acc,0)); q.addColorStop(1,rgb(PAL.acc,.22)); cx.fillStyle=q; cx.fillRect(0,y0-160*U,W,H);
+  } else if(TPL==='comic'){
+    // نقاط هافتون في الزوايا + خطوط سرعة
+    const step=26*U;
+    for(let y=0;y<H;y+=step) for(let x=0;x<W;x+=step){
+      const d=Math.min(Math.hypot(x,y),Math.hypot(W-x,H-y))/(Math.max(W,H)*.55); const r=(1-d)*9*U; if(r<=.6) continue;
+      cx.fillStyle=rgb(PAL.acc2,LIGHT?.30:.22); cx.beginPath(); cx.arc(x+((y/step)%2?step/2:0),y,r,0,6.283); cx.fill(); }
+    cx.strokeStyle=rgb(PAL.fg,LIGHT?.06:.07); cx.lineWidth=3*U;
+    for(let i=0;i<36;i++){const a=i/36*6.283+t*.05, r0=Math.max(W,H)*.45; cx.beginPath(); cx.moveTo(W/2+Math.cos(a)*r0,H*.42+Math.sin(a)*r0); cx.lineTo(W/2+Math.cos(a)*r0*2,H*.42+Math.sin(a)*r0*2); cx.stroke();}
+  } else if(TPL==='paper'){
+    for(const [x,y,r] of SPECK){cx.fillStyle=LIGHT?`rgba(90,70,40,${.05+r*.06})`:`rgba(255,255,255,${.03+r*.04})`; cx.fillRect(x,y,2*U,2*U);}
+  } else if(TPL==='flat'){
+    for(const s of SHAPES){const x=s.x+Math.sin(t*.2+s.p)*40*U, y=s.y+Math.cos(t*.17+s.p)*40*U; cx.save(); cx.translate(x,y); cx.rotate(s.p+t*s.v);
+      cx.fillStyle=rgb(s.c?PAL.acc2:PAL.acc,LIGHT?.14:.12); cx.beginPath();
+      if(s.k===0) cx.arc(0,0,s.s/2,0,6.283); else if(s.k===1){cx.moveTo(0,-s.s/2);cx.lineTo(s.s/2,s.s/2);cx.lineTo(-s.s/2,s.s/2);cx.closePath();} else cx.rect(-s.s/2,-s.s/2,s.s,s.s*.35);
+      cx.fill(); cx.restore();}
+  }
+}
+
 // ---------- عناصر مشتركة ----------
 function emo(e, size, style=''){ // e: مسار ملف SVG
   return `<img class="emo" src="${e}" style="width:${size}px;height:${size}px;${style}">`;
+}
+// إطار الرمز حسب القالب (بدل الكرة الزجاجية)
+function iconFrame(sc,size,t,k,fl,cxp,cyp){
+  const r=size/2;
+  const box=(inner,extra='')=>`<div class="a" style="left:${cxp-r}px;top:${cyp-r+fl}px;width:${size}px;height:${size}px;transform:scale(${k});opacity:${cl(k*1.4)};${extra}">${inner}</div>`;
+  const icon=(sz,rot)=>`<div class="a c" style="inset:0">${emo(sc.emo,sz,`transform:rotate(${rot}deg)`)}</div>`;
+  if(TPL==='flat'){
+    return box(`<div class="a" style="inset:${size*.06}px;border-radius:${size*.2}px;background:${ACC};box-shadow:${16*U}px ${16*U}px 0 ${LIGHT?rgb(PAL.fg,.85):ACC2};transform:rotate(${-4+Math.sin(t*1.2)*3}deg)"></div>
+      <div class="a" style="inset:${size*.16}px;border-radius:50%;background:${rgb(PAL.ink,.18)}"></div>${icon(size*.56,Math.sin(t*1.3)*5)}`);
+  }
+  if(TPL==='neon'){
+    const g=`filter:drop-shadow(0 0 ${10*U}px ${ACC}) drop-shadow(0 0 ${24*U}px ${ACC})`;
+    return box(`<div class="a" style="inset:0;border-radius:50%;background:${rgb(PAL.bg1,.55)}"></div>
+      <svg class="a" style="left:0;top:0;overflow:visible;${g}" width="${size}" height="${size}"><g transform="translate(${r},${r})">
+      <circle r="${r*.98}" fill="none" stroke="${ACC}" stroke-width="${5*U}"/>
+      <circle r="${r*1.16}" fill="none" stroke="${ACC2}" stroke-width="${3*U}" stroke-dasharray="${40*U} ${22*U}" transform="rotate(${t*30})"/>
+      <circle r="${r*.84}" fill="none" stroke="${ACC}" stroke-width="${2*U}" opacity="${.5+.5*Math.sin(t*4)}"/></g></svg>${icon(size*.55,Math.sin(t*1.3)*5)}`);
+  }
+  if(TPL==='comic'){
+    let pts=''; const n=14; for(let i=0;i<n*2;i++){const a=i/(n*2)*6.283, rr=i%2?r*.86:r*1.12; pts+=`${Math.cos(a)*rr},${Math.sin(a)*rr} `;}
+    return box(`<svg class="a" style="left:0;top:0;overflow:visible" width="${size}" height="${size}"><g transform="translate(${r},${r}) rotate(${t*10})">
+      <polygon points="${pts}" fill="${ACC2}" stroke="${OL}" stroke-width="${6*U}" stroke-linejoin="round"/></g>
+      <circle cx="${r+8*U}" cy="${r+8*U}" r="${r*.68}" fill="${OL}"/><circle cx="${r}" cy="${r}" r="${r*.68}" fill="#fffdf5" stroke="${OL}" stroke-width="${6*U}"/></svg>${icon(size*.5,Math.sin(t*1.6)*7)}`);
+  }
+  if(TPL==='blueprint'){
+    let ticks=''; for(let i=0;i<36;i++){const a=i*10*Math.PI/180, r0=r*1.04, r1=r*(i%3?1.1:1.17); ticks+=`<line x1="${Math.cos(a)*r0}" y1="${Math.sin(a)*r0}" x2="${Math.cos(a)*r1}" y2="${Math.sin(a)*r1}"/>`;}
+    return box(`<svg class="a" style="left:0;top:0;overflow:visible" width="${size}" height="${size}"><g transform="translate(${r},${r})" stroke="${ACC}" fill="none">
+      <circle r="${r*.95}" stroke-width="${2.5*U}" stroke-dasharray="${10*U} ${8*U}"/><g stroke-width="${2*U}" transform="rotate(${t*6})">${ticks}</g>
+      <line x1="${-r*1.35}" y1="0" x2="${r*1.35}" y2="0" stroke-width="${1.5*U}" opacity=".6"/><line y1="${-r*1.35}" x1="0" y2="${r*1.35}" x2="0" stroke-width="${1.5*U}" opacity=".6"/>
+      <path d="M ${r*.72} 0 A ${r*.72} ${r*.72} 0 0 1 0 ${r*.72}" stroke="${ACC2}" stroke-width="${5*U}" transform="rotate(${-t*40})"/></g></svg>
+      <div class="a" style="inset:${size*.17}px;border-radius:50%;background:${rgb(PAL.bg1,.7)}"></div>${icon(size*.5,0)}`);
+  }
+  if(TPL==='paper'){
+    const w=size*.86, h=size*.98;
+    return `<div class="a" style="left:${cxp-w/2}px;top:${cyp-h/2+fl}px;width:${w}px;height:${h}px;transform:scale(${k}) rotate(${-4+Math.sin(t*.9)*2}deg);opacity:${cl(k*1.4)};background:#fffaf0;box-shadow:0 ${18*U}px ${40*U}px rgba(0,0,0,.32)">
+      <div class="a c" style="left:${w*.07}px;right:${w*.07}px;top:${w*.07}px;height:${w*.86}px;background:${rgb(PAL.acc,.22)}">${emo(sc.emo,w*.6,`transform:rotate(${Math.sin(t*1.3)*5}deg)`)}</div>
+      <div class="a" style="left:50%;top:${-22*U}px;width:${150*U}px;height:${44*U}px;margin-left:${-75*U}px;background:${rgb(PAL.acc2,.6)};transform:rotate(4deg)"></div></div>`;
+  }
+  return null;
+}
+function photoSkin(){
+  switch(TPL){
+    case 'flat': return `border:none;box-shadow:${16*U}px ${16*U}px 0 ${ACC};`;
+    case 'neon': return `border:${4*U}px solid ${ACC};box-shadow:0 0 ${24*U}px ${ACC},0 0 ${60*U}px ${rgb(PAL.acc,.4)};`;
+    case 'comic': return `border:${7*U}px solid ${OL};box-shadow:${14*U}px ${14*U}px 0 ${OL};border-radius:${12*U}px;`;
+    case 'blueprint': return `border:${3*U}px dashed ${ACC};border-radius:0;box-shadow:none;`;
+    case 'paper': return `border:${18*U}px solid #fffaf0;border-bottom-width:${60*U}px;border-radius:${3*U}px;box-shadow:0 ${18*U}px ${40*U}px rgba(0,0,0,.35);`;
+  }
+  return '';
+}
+
+// ---------- الشخصيات ----------
+// شخصيات أصلية مرسومة بالكود (SVG بمساحة 200×240، القدمان عند y=240).
+// o = {m: فتحة الفم 0..1، b: إغماض العين 0..1، look: اتجاه النظر، arm: زاوية الذراع، t}
+const CHR=S.character||'robot';
+const CHS=`stroke="${OL}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+function cEye(x,y,r,o,white='#fff',pupil=OL){
+  if(o.b>.5) return `<path d="M${x-r} ${y} Q${x} ${y+r*.5} ${x+r} ${y}" fill="none" ${CHS}/>`;
+  return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*(1-o.b)}" fill="${white}" ${CHS}/><circle cx="${x+o.look*r*.32}" cy="${y+r*.08}" r="${r*.5}" fill="${pupil}"/><circle cx="${x+o.look*r*.32+r*.18}" cy="${y-r*.14}" r="${r*.16}" fill="#fff"/>`;
+}
+function cMouth(x,y,w,o,col='#6b1c2e'){
+  if(o.m<.08) return `<path d="M${x-w/2} ${y} Q${x} ${y+w*.42} ${x+w/2} ${y}" fill="none" ${CHS}/>`;
+  const h=4+o.m*w*.5;
+  return `<path d="M${x-w/2} ${y} Q${x} ${y-h*.15} ${x+w/2} ${y} Q${x} ${y+h*1.5} ${x-w/2} ${y}Z" fill="${col}" ${CHS}/><ellipse cx="${x}" cy="${y+h*.85}" rx="${w*.2}" ry="${h*.28}" fill="#ff7b8f"/>`;
+}
+function cArm(sx,sy,len,ang,col,hand){ // ang بالدرجات: 0 = للأسفل، موجب = للخارج نحو الأعلى (لجهة اليمين)
+  const a=ang*Math.PI/180, ex=sx+Math.sin(a)*len, ey=sy+Math.cos(a)*len;
+  return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${OL}" stroke-width="22" stroke-linecap="round"/><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="12" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="11" fill="${hand||col}" ${CHS}/>`;
+}
+function cArms(lx,rx,y,len,col,o,hand){ // الذراع اليمنى (جهة المحتوى) تلوّح أو تشير
+  return cArm(lx,y,len,-(18+Math.sin(o.t*2)*6),col,hand)+cArm(rx,y,len,o.arm,col,hand);
+}
+const CHAR={
+  robot:o=>{const C=ACC,C2=ACC2;return `
+    <rect x="70" y="198" width="22" height="36" rx="7" fill="#9aa3b5" ${CHS}/><rect x="108" y="198" width="22" height="36" rx="7" fill="#9aa3b5" ${CHS}/>
+    ${cArms(54,146,146,46,'#9aa3b5',o,C)}
+    <rect x="52" y="128" width="96" height="80" rx="22" fill="${C}" ${CHS}/><circle cx="100" cy="166" r="12" fill="${C2}" ${CHS}/>
+    <rect x="89" y="114" width="22" height="18" fill="#9aa3b5" ${CHS}/>
+    <line x1="100" y1="40" x2="100" y2="16" ${CHS}/><circle cx="100" cy="13" r="9" fill="${C2}" ${CHS} opacity="${.6+.4*Math.sin(o.t*5)}"/>
+    <rect x="26" y="66" width="16" height="32" rx="6" fill="${C}" ${CHS}/><rect x="158" y="66" width="16" height="32" rx="6" fill="${C}" ${CHS}/>
+    <rect x="38" y="38" width="124" height="88" rx="30" fill="#eef2f7" ${CHS}/><rect x="53" y="52" width="94" height="60" rx="18" fill="#17203b"/>
+    <rect x="${70+o.look*4}" y="${70+10*o.b}" width="18" height="${Math.max(3,22*(1-o.b))}" rx="8" fill="${C2}"/><rect x="${112+o.look*4}" y="${70+10*o.b}" width="18" height="${Math.max(3,22*(1-o.b))}" rx="8" fill="${C2}"/>
+    <rect x="${88+o.look*3}" y="${98-o.m*4}" width="24" height="${4+o.m*12}" rx="3" fill="${C2}"/>`;},
+  owl:o=>{const C=ACC,C2=ACC2;return `
+    <ellipse cx="82" cy="232" rx="13" ry="7" fill="#f7a531" ${CHS}/><ellipse cx="118" cy="232" rx="13" ry="7" fill="#f7a531" ${CHS}/>
+    ${cArms(42,158,138,48,'#6e4630',o,'#6e4630')}
+    <path d="M44 58 L36 22 L70 44 Z" fill="#8b5a3c" ${CHS}/><path d="M156 58 L164 22 L130 44 Z" fill="#8b5a3c" ${CHS}/>
+    <ellipse cx="100" cy="146" rx="66" ry="84" fill="#8b5a3c" ${CHS}/><ellipse cx="100" cy="172" rx="42" ry="50" fill="#f3dcb6"/>
+    <path d="M84 160 q6 6 12 0 M104 160 q6 6 12 0 M94 178 q6 6 12 0 M84 196 q6 6 12 0 M104 196 q6 6 12 0" fill="none" stroke="#c9a67a" stroke-width="3"/>
+    ${cEye(74,106,22,o)}${cEye(126,106,22,o)}
+    <circle cx="74" cy="106" r="29" fill="none" stroke="${C}" stroke-width="6"/><circle cx="126" cy="106" r="29" fill="none" stroke="${C}" stroke-width="6"/><line x1="103" y1="104" x2="97" y2="104" stroke="${C}" stroke-width="6"/>
+    <path d="M90 130 L110 130 L100 ${144} Z" fill="#f7a531" ${CHS}/>${o.m>.08?`<path d="M93 138 L107 138 L100 ${140+o.m*14} Z" fill="#e08a1a" ${CHS}/>`:''}
+    <path d="M50 46 L150 46 L100 26 Z" fill="${OL}"/><rect x="72" y="44" width="56" height="12" fill="${OL}"/><line x1="140" y1="44" x2="${146+Math.sin(o.t*3)*3}" y2="70" stroke="${C2}" stroke-width="4"/><circle cx="${146+Math.sin(o.t*3)*3}" cy="72" r="6" fill="${C2}"/>`;},
+  astronaut:o=>{const C=ACC,C2=ACC2;return `
+    <rect x="48" y="118" width="104" height="82" rx="18" fill="#cfd6e4" ${CHS}/>
+    <rect x="68" y="196" width="26" height="38" rx="8" fill="#f5f7fb" ${CHS}/><rect x="106" y="196" width="26" height="38" rx="8" fill="#f5f7fb" ${CHS}/>
+    <rect x="66" y="222" width="30" height="14" rx="6" fill="${C}" ${CHS}/><rect x="104" y="222" width="30" height="14" rx="6" fill="${C}" ${CHS}/>
+    ${cArms(60,140,146,46,'#f5f7fb',o,C)}
+    <rect x="58" y="126" width="84" height="80" rx="26" fill="#f5f7fb" ${CHS}/>
+    <rect x="80" y="150" width="40" height="26" rx="6" fill="${C}" ${CHS}/><circle cx="91" cy="163" r="4" fill="${C2}"/><circle cx="109" cy="163" r="4" fill="#fff"/>
+    <circle cx="100" cy="80" r="62" fill="#f5f7fb" ${CHS}/><line x1="146" y1="40" x2="160" y2="18" ${CHS}/><circle cx="161" cy="15" r="7" fill="${C2}" ${CHS}/>
+    <rect x="52" y="46" width="96" height="74" rx="34" fill="#1b2547" ${CHS}/>
+    <path d="M66 62 Q78 52 96 54" fill="none" stroke="#fff" stroke-width="5" opacity=".55" stroke-linecap="round"/>
+    ${cEye(82+o.look*2,84,10,o,'#fff','#1b2547')}${cEye(118+o.look*2,84,10,o,'#fff','#1b2547')}${cMouth(100+o.look*2,102,22,o,'#ff6b81').replace(/stroke="#15141d"/g,'stroke="#fff"')}`;},
+  cat:o=>{const C=ACC,C2=ACC2,F='#f2a04a';return `
+    <path d="M150 200 Q190 190 182 150 Q178 132 168 140" fill="none" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><path d="M150 200 Q190 190 182 150 Q178 132 168 140" fill="none" stroke="${F}" stroke-width="11" stroke-linecap="round"/>
+    <rect x="72" y="198" width="22" height="36" rx="9" fill="#555b6e" ${CHS}/><rect x="106" y="198" width="22" height="36" rx="9" fill="#555b6e" ${CHS}/>
+    ${cArms(64,136,148,44,'#fff',o,F)}
+    <rect x="60" y="132" width="80" height="78" rx="24" fill="#fff" ${CHS}/><path d="M100 134 L86 160 M100 134 L114 160" ${CHS} fill="none"/><rect x="114" y="168" width="16" height="14" rx="3" fill="${C}" ${CHS}/>
+    <path d="M50 70 L56 22 L90 46 Z" fill="${F}" ${CHS}/><path d="M150 70 L144 22 L110 46 Z" fill="${F}" ${CHS}/><path d="M60 54 L62 36 L76 46Z M140 54 L138 36 L124 46Z" fill="#ffb3c1"/>
+    <circle cx="100" cy="90" r="58" fill="${F}" ${CHS}/>
+    <path d="M90 36 L92 50 M100 34 L100 50 M110 36 L108 50" stroke="#c9772a" stroke-width="5" stroke-linecap="round"/>
+    <rect x="44" y="52" width="112" height="14" fill="${C}" ${CHS}/><circle cx="78" cy="58" r="14" fill="#bfefff" ${CHS}/><circle cx="122" cy="58" r="14" fill="#bfefff" ${CHS}/>
+    ${cEye(80,96,12,o)}${cEye(120,96,12,o)}
+    <path d="M94 110 L106 110 L100 117Z" fill="#ff8fa3" ${CHS}/>${cMouth(100,122,22,o)}
+    <path d="M58 112 L30 106 M58 120 L30 124 M142 112 L170 106 M142 120 L170 124" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>`;},
+  bulb:o=>{const C=ACC,Y='#ffe270';return `
+    <circle cx="100" cy="84" r="86" fill="${Y}" opacity="${.18+.1*Math.sin(o.t*3)}"/>
+    <line x1="90" y1="172" x2="84" y2="222" ${CHS}/><line x1="110" y1="172" x2="116" y2="222" ${CHS}/>
+    <ellipse cx="80" cy="228" rx="16" ry="9" fill="${C}" ${CHS}/><ellipse cx="120" cy="228" rx="16" ry="9" fill="${C}" ${CHS}/>
+    ${cArm(46,108,52,-(28+Math.sin(o.t*2)*6),OL,'#fff')}${cArm(154,108,52,o.arm,OL,'#fff')}
+    <rect x="74" y="134" width="52" height="32" rx="6" fill="#a9b0bf" ${CHS}/><path d="M76 145 H124 M76 155 H124" stroke="${OL}" stroke-width="3"/><rect x="88" y="164" width="24" height="10" rx="4" fill="#6c7385" ${CHS}/>
+    <circle cx="100" cy="82" r="62" fill="${Y}" ${CHS}/><path d="M64 60 Q70 40 92 34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <path d="M86 126 Q92 112 100 126 Q108 112 114 126" fill="none" stroke="#e0a400" stroke-width="4"/>
+    ${cEye(80,82,13,o)}${cEye(120,82,13,o)}<circle cx="68" cy="102" r="8" fill="#ff9e9e" opacity=".6"/><circle cx="132" cy="102" r="8" fill="#ff9e9e" opacity=".6"/>${cMouth(100,104,24,o)}`;},
+  alien:o=>{const C2=ACC2,G='#7ee07a';return `
+    <line x1="76" y1="44" x2="60" y2="12" ${CHS}/><line x1="124" y1="44" x2="140" y2="12" ${CHS}/><circle cx="58" cy="10" r="9" fill="${C2}" ${CHS}/><circle cx="142" cy="10" r="9" fill="${C2}" ${CHS}/>
+    <ellipse cx="80" cy="230" rx="15" ry="8" fill="${G}" ${CHS}/><ellipse cx="120" cy="230" rx="15" ry="8" fill="${G}" ${CHS}/>
+    ${cArms(66,134,156,44,G,o,G)}
+    <ellipse cx="100" cy="182" rx="40" ry="46" fill="${G}" ${CHS}/><ellipse cx="100" cy="190" rx="22" ry="26" fill="#b8f5b0"/>
+    <ellipse cx="100" cy="92" rx="70" ry="58" fill="${G}" ${CHS}/><circle cx="56" cy="74" r="7" fill="#5cc25a"/><circle cx="148" cy="94" r="9" fill="#5cc25a"/><circle cx="138" cy="62" r="5" fill="#5cc25a"/>
+    ${cEye(100,88,28,o)}${cMouth(100,126,30,o)}`;},
+  penguin:o=>{const C=ACC,C2=ACC2,B='#232a40';return `
+    <ellipse cx="80" cy="230" rx="17" ry="8" fill="#f7a531" ${CHS}/><ellipse cx="120" cy="230" rx="17" ry="8" fill="#f7a531" ${CHS}/>
+    ${cArm(44,128,52,-(24+Math.sin(o.t*2)*6),B,B)}${cArm(156,128,52,o.arm,B,B)}
+    <ellipse cx="100" cy="138" rx="62" ry="92" fill="${B}" ${CHS}/><ellipse cx="100" cy="160" rx="42" ry="64" fill="#fff"/>
+    <path d="M52 56 Q100 0 148 56 Z" fill="${C2}" ${CHS}/><circle cx="100" cy="20" r="10" fill="#fff" ${CHS}/>
+    ${cEye(84,90,12,o)}${cEye(116,90,12,o)}
+    <path d="M88 106 L112 106 L100 118 Z" fill="#f7a531" ${CHS}/>${o.m>.08?`<path d="M91 112 L109 112 L100 ${114+o.m*14} Z" fill="#e08a1a" ${CHS}/>`:''}
+    <rect x="46" y="124" width="108" height="18" rx="8" fill="${C}" ${CHS}/><rect x="120" y="136" width="18" height="40" rx="6" fill="${C}" ${CHS} transform="rotate(${Math.sin(o.t*2.5)*6} 129 138)"/>`;},
+  dino:o=>{const C2=ACC2,G='#4fbf86';return `
+    <path d="M60 184 Q20 196 8 166 Q30 178 56 164" fill="${G}" ${CHS}/>
+    <ellipse cx="82" cy="226" rx="16" ry="12" fill="${G}" ${CHS}/><ellipse cx="122" cy="226" rx="16" ry="12" fill="${G}" ${CHS}/>
+    <path d="M60 130 L70 112 L80 130 M58 150 L64 134" fill="none"/>
+    <path d="M52 152 L40 136 L58 140 Z M50 176 L36 168 L54 166 Z" fill="${C2}" ${CHS}/>
+    <ellipse cx="102" cy="172" rx="52" ry="50" fill="${G}" ${CHS}/><ellipse cx="104" cy="182" rx="30" ry="34" fill="#d9f5b0"/>
+    ${cArm(70,150,30,-(30+Math.sin(o.t*2)*6),G,G)}${cArm(136,150,34,o.arm,G,G)}
+    <path d="M62 52 L70 26 L84 46 L96 20 L106 44 L122 22 L126 48 Z" fill="${C2}" ${CHS}/>
+    <circle cx="104" cy="88" r="54" fill="${G}" ${CHS}/>
+    ${cEye(86,80,13,o)}${cEye(124,80,13,o)}<circle cx="72" cy="104" r="8" fill="#ff9e9e" opacity=".6"/><circle cx="138" cy="104" r="8" fill="#ff9e9e" opacity=".6"/>
+    ${cMouth(106,110,34,o)}<circle cx="98" cy="98" r="2.5" fill="${OL}"/><circle cx="114" cy="98" r="2.5" fill="${OL}"/>`;},
+};
+// مكان الشخصية في كل نوع مشهد: {x (يسار)، by (أسفل)، h (الارتفاع)، flip (تنظر لليسار)، pose}
+function charPose(sc){
+  if(!sc) return null;
+  const ty=sc.type;
+  if(!P){
+    const h=(ty==='hook'||ty==='outro'?350:310)*U, w=h*200/240, left=RTL;
+    return {x:left?W*.015:W*.985-w, by:H*.985, h, flip:!left, pose:ty==='hook'||ty==='outro'?'wave':(ty==='fact'||ty==='stat'?'point':'idle')};
+  }
+  const L={x:W*.02,flip:false};
+  switch(ty){
+    case 'hook': return {...L,by:CY-10*U,h:340*U,pose:'wave'};
+    case 'icon': return {...L,by:CY+20*U,h:290*U,pose:'point'};
+    case 'fact': return {...L,by:CY+40*U,h:285*U,pose:'point'};
+    case 'stat': return {...L,by:CY+130*U,h:295*U,pose:'point'};
+    case 'outro': return {...L,by:CY-160*U,h:310*U,pose:'wave'};
+    case 'flow': return RTL?{x:W*.70,by:CY+300*U,h:270*U,flip:true,pose:'point'}:{x:W*.02,by:CY+300*U,h:270*U,flip:false,pose:'point'};
+    case 'steps': return (sc.items||[]).length<=3?{...L,by:H*.70,h:240*U,pose:'idle'}:null;
+  }
+  return null;
+}
+function drawChar(T){
+  const i=sceneAt(T), sc=D.scenes[i], t=T-sc.start;
+  const cur=charPose(sc), prev=i>0?charPose(D.scenes[i-1]):null;
+  let p=cur, op=1, sc0=1;
+  const k=eio(pr(t,0,.55));
+  if(cur&&prev&&k<1) p={...cur,x:prev.x+(cur.x-prev.x)*k,by:prev.by+(cur.by-prev.by)*k,h:prev.h+(cur.h-prev.h)*k,flip:k<.5?prev.flip:cur.flip};
+  else if(!cur&&prev){p=prev;op=1-cl(t/.3);sc0=1-.2*cl(t/.3);}
+  else if(cur&&!prev){op=cl(t/.3)*(i===0?1:1);sc0=i===0?eb(pr(t,.1,.6)):.8+.2*eb(pr(t,0,.5));}
+  if(!p||op<=0) return '';
+  const talk=(sc.words||[]).some(w=>t>=w.t-.02&&t<w.t+w.d);
+  const o={t:T, b:(T%3.7)<.14?1:0, look:1,
+    m: talk?.3+.7*Math.abs(Math.sin(T*13)):0,
+    arm: p.pose==='wave'?(150+Math.sin(T*9)*28):p.pose==='point'?(96+Math.sin(T*1.5)*6):(22+Math.sin(T*2)*6)};
+  const w=p.h*200/240, bob=Math.sin(T*2.4)*5*U, sq=talk?1+.015*Math.sin(T*13):1;
+  const shadow=`<div class="a" style="left:${p.x+w*.15}px;top:${p.by-10*U}px;width:${w*.7}px;height:${20*U}px;border-radius:50%;background:rgba(0,0,0,${LIGHT?.16:.35});filter:blur(${4*U}px);opacity:${op}"></div>`;
+  return shadow+`<svg class="a" viewBox="-20 -10 240 260" style="left:${p.x-w*.1}px;top:${p.by-p.h*260/240+p.h*10/240+bob}px;width:${w*1.2}px;height:${p.h*260/240}px;overflow:visible;opacity:${op};transform-origin:50% 100%;transform:scale(${sc0*sq},${sc0/sq}) ${p.flip?'scaleX(-1)':''};filter:drop-shadow(0 ${6*U}px ${10*U}px rgba(0,0,0,.25))">${(CHAR[CHR]||CHAR.robot)(o)}</svg>`;
 }
 // كرة متوهجة فيها الرمز، أو صورة حقيقية بإطار زجاجي
 function media(sc, cxp, cyp, size, t, opt={}){
@@ -118,10 +406,11 @@ function media(sc, cxp, cyp, size, t, opt={}){
     let w=size*(opt.wide?1.45:1.25), h=size*(opt.wide?0.95:1.0);
     if(P){w=Math.min(W*.84,size*1.75); h=w*.70;}
     const zoom=1.10-0.08*cl(t/7);
-    return `<div class="ph" style="left:${cxp-w/2}px;top:${cyp-h/2+fl}px;width:${w}px;height:${h}px;opacity:${cl(k*1.5)};
-      transform:perspective(1400px) rotateY(${(RTL?6:-6)*(1-k)+ (RTL?3:-3)}deg) scale(${.8+.2*k})">
+    return `<div class="ph" style="left:${cxp-w/2}px;top:${cyp-h/2+fl}px;width:${w}px;height:${h}px;opacity:${cl(k*1.5)};${photoSkin()}
+      transform:perspective(1400px) rotateY(${(RTL?6:-6)*(1-k)+ (RTL?3:-3)}deg) rotate(${TPL==='paper'||TPL==='comic'?-2:0}deg) scale(${.8+.2*k})">
       <img src="${sc.img}" style="transform:scale(${zoom})"></div>`;
   }
+  const tf=iconFrame(sc,size,t,k,fl,cxp,cyp); if(tf) return tf;
   const r=size/2, rot=t*14;
   return `<div class="a" style="left:${cxp-r}px;top:${cyp-r+fl}px;width:${size}px;height:${size}px;transform:scale(${k});opacity:${cl(k*1.4)}">
     <div class="a" style="inset:${-r*.45}px;border-radius:50%;background:radial-gradient(circle,${rgb(PAL.acc,.40)} 0%,${rgb(PAL.acc,.10)} 45%,${rgb(PAL.acc,0)} 70%)"></div>
@@ -138,16 +427,17 @@ function body(txt, size, color, extra=''){
   return `<div style="font-family:${BF};font-weight:700;font-size:${size}px;line-height:1.35;color:${color};${extra}">${esc(txt)}</div>`;
 }
 // كشف الكلمات واحدة بعد الأخرى
-function kinetic(txt, size, color, t, t0, per=.09){
+function kinetic(txt, size, color, t, t0, per=.09, wcss=''){
   const ws=String(txt).split(/\s+/);
   return `<div style="font-family:${HF};font-weight:900;font-size:${size}px;line-height:1.2;color:${color}">`+ws.map((w,i)=>{
-    const k=eo(pr(t,t0+i*per,.45));return `<span style="display:inline-block;opacity:${k};transform:translateY(${(1-k)*30*U}px);filter:blur(${(1-k)*8*U}px)">${esc(w)}</span>`}).join(' ')+'</div>';
+    const k=eo(pr(t,t0+i*per,.45));return `<span style="display:inline-block;opacity:${k};transform:translateY(${(1-k)*30*U}px);filter:blur(${(1-k)*8*U}px);${wcss}">${esc(w)}</span>`}).join(' ')+'</div>';
 }
 function card(x,y,w,h,inner,k,extra=''){
   const dx=(RTL?-1:1)*(1-k)*(-80*U);
-  return `<div class="glass" style="left:${x}px;top:${y}px;width:${w}px;${h?`height:${h}px;`:''}opacity:${cl(k*1.5)};transform:translateX(${dx}px) scale(${.94+.06*k});${extra}">${inner}</div>`;
+  if(TPL!=='glass' && TPL!=='neon' && TPL!=='blueprint') extra=extra.replace(/border-color:[^;]+;?/,'');
+  return `<div class="glass" style="left:${x}px;top:${y}px;width:${w}px;${h?`height:${h}px;`:''}opacity:${cl(k*1.5)};${cardSkin()}transform:translateX(${dx}px) rotate(${tilt(x,y)}deg) scale(${.94+.06*k});${extra}">${cardDeco()}${inner}</div>`;
 }
-function accent(k){ return `<div class="a" style="${RTL?'right':'left'}:0;top:22%;bottom:22%;width:${6*U}px;border-radius:${3*U}px;background:${ACC};box-shadow:0 0 ${16*U}px ${ACC};opacity:${k}"></div>`; }
+function accent(k){ if(TPL!=='glass'&&TPL!=='neon') return ''; return `<div class="a" style="${RTL?'right':'left'}:0;top:22%;bottom:22%;width:${6*U}px;border-radius:${3*U}px;background:${ACC};box-shadow:0 0 ${16*U}px ${ACC};opacity:${k}"></div>`; }
 function fmtNum(n, p){
   if(typeof n==='number'){ const v=n*p; const s=Math.round(v).toLocaleString('en-US'); return s; }
   const m=String(n).match(/^(-?)([\d,]+)(\.\d+)?(.*)$/);
@@ -164,13 +454,13 @@ SC.hook=(sc,t,d)=>{
   let h='';
   if(P){
     h+=media(sc,CX,CY-260*U,430*U,t);
-    h+=`<div class="a c" style="left:${W*.07}px;width:${W*.86}px;top:${CY+60*U}px;flex-direction:column">${kinetic(sc.text,96*U,FG,t,.25)}
-      <div style="height:${8*U}px;width:${320*U*eo(pr(t,.7,.6))}px;margin-top:${22*U}px;border-radius:${4*U}px;background:linear-gradient(90deg,${ACC},${ACC2})"></div></div>`;
+    h+=`<div class="a c" style="left:${W*.07}px;width:${W*.86}px;top:${CY+60*U}px;flex-direction:column">${kinetic(sc.text,96*U,FG,t,.25,.09,headWordCSS())}
+      <div style="display:${TPL==='flat'||TPL==='comic'||TPL==='paper'?'none':'block'};height:${8*U}px;width:${320*U*eo(pr(t,.7,.6))}px;margin-top:${22*U}px;border-radius:${4*U}px;background:linear-gradient(90deg,${ACC},${ACC2})"></div></div>`;
   } else {
     const mx=RTL?W*.27:W*.73, tx=RTL?W*.08:W*.48;
     h+=media(sc,mx,CY,470*U,t);
-    h+=`<div class="a" style="${RTL?'right':'left'}:${W*.07}px;width:${W*.44}px;top:${CY-170*U}px">${kinetic(sc.text,104*U,FG,t,.25)}
-      <div style="height:${8*U}px;width:${340*U*eo(pr(t,.7,.6))}px;margin-top:${26*U}px;border-radius:${4*U}px;background:linear-gradient(${RTL?270:90}deg,${ACC},${ACC2})"></div></div>`;
+    h+=`<div class="a" style="${RTL?'right':'left'}:${W*.07}px;width:${W*.44}px;top:${CY-170*U}px">${kinetic(sc.text,104*U,FG,t,.25,.09,headWordCSS())}
+      <div style="display:${TPL==='flat'||TPL==='comic'||TPL==='paper'?'none':'block'};height:${8*U}px;width:${340*U*eo(pr(t,.7,.6))}px;margin-top:${26*U}px;border-radius:${4*U}px;background:linear-gradient(${RTL?270:90}deg,${ACC},${ACC2})"></div></div>`;
   }
   return h;
 };
@@ -180,12 +470,12 @@ SC.icon=(sc,t,d)=>{
   if(P){
     h+=media(sc,CX,CY-150*U,520*U,t);
     const k=eo(pr(t,.35,.5));
-    h+=card(W*.1,CY+200*U,W*.8,0,`<div class="c" style="flex-direction:column;padding:${26*U}px ${30*U}px">${head(ttl,80*U,FG)}${sub?body(sub,44*U,MUTED,`margin-top:${8*U}px`):''}</div>`,k);
+    h+=card(W*.1,CY+200*U,W*.8,0,`<div class="c" style="flex-direction:column;padding:${26*U}px ${30*U}px">${head(ttl,80*U,CF)}${sub?body(sub,44*U,CM,`margin-top:${8*U}px`):''}</div>`,k);
   } else {
     const mx=RTL?W*.3:W*.7;
     h+=media(sc,mx,CY,520*U,t,{wide:!!sc.img});
     const k=eo(pr(t,.35,.5));
-    h+=card(RTL?W*.53:W*.07,CY-120*U,W*.40,0,`${accent(k)}<div style="padding:${30*U}px ${44*U}px">${head(ttl,84*U,FG)}${sub?body(sub,46*U,MUTED,`margin-top:${10*U}px`):''}</div>`,k);
+    h+=card(RTL?W*.53:W*.07,CY-120*U,W*.40,0,`${accent(k)}<div style="padding:${30*U}px ${44*U}px">${head(ttl,84*U,CF)}${sub?body(sub,46*U,CM,`margin-top:${10*U}px`):''}</div>`,k);
   }
   return h;
 };
@@ -193,14 +483,14 @@ SC.steps=(sc,t,d)=>{
   const items=(sc.items||[]).slice(0,5), n=items.length, span=Math.max(.6,d-.8);
   let h='';
   const top=P?CY-470*U:CY-360*U, w=P?W*.84:W*.6, x=(W-w)/2;
-  if(sc.title){const k=eo(pr(t,0,.45));h+=`<div class="a c" style="left:${x}px;width:${w}px;top:${top}px;opacity:${k};transform:translateY(${(1-k)*-20*U}px)">${head(sc.title,(P?78:72)*U,ACC)}</div>`;}
+  if(sc.title){const k=eo(pr(t,0,.45));h+=`<div class="a c" style="left:${x}px;width:${w}px;top:${top}px;opacity:${k};transform:translateY(${(1-k)*-20*U}px)">${head(sc.title,(P?78:72)*U,ACC,TPL==='comic'?`-webkit-text-stroke:${4*U}px ${OL};paint-order:stroke fill;color:${ACC2}`:TPL==='neon'?`text-shadow:0 0 ${18*U}px ${ACC}`:'')}</div>`;}
   const y0=top+(sc.title?(P?150:130)*U:20*U), ch=(P?150:118)*U, gap=(P?26:22)*U;
   items.forEach((it,i)=>{
     const tt=.15+i*span/n, k=eb(pr(t,tt,.5));
     if(t<tt) return;
     const txt=typeof it==='string'?it:(it.label||it.text||'');
-    const num=`<div class="a c" style="${RTL?'right':'left'}:${22*U}px;top:${(ch-74*U)/2}px;width:${74*U}px;height:${74*U}px;border-radius:50%;background:linear-gradient(135deg,${ACC},${ACC2});box-shadow:0 0 ${24*U}px ${rgb(PAL.acc,.6)};font-family:${HF};font-weight:900;font-size:${42*U}px;color:${rgb(PAL.ink)}">${i+1}</div>`;
-    h+=card(x,y0+i*(ch+gap),w,ch,`${num}<div class="a" style="${RTL?'right':'left'}:${120*U}px;${RTL?'left':'right'}:${30*U}px;top:0;bottom:0;display:flex;align-items:center">${body(txt,(P?50:46)*U,FG)}</div>`,k);
+    const num=`<div class="a c" style="${RTL?'right':'left'}:${22*U}px;top:${(ch-74*U)/2}px;width:${74*U}px;height:${74*U}px;border-radius:50%;${badgeSkin()}font-family:${HF};font-weight:900;font-size:${42*U}px">${i+1}</div>`;
+    h+=card(x,y0+i*(ch+gap),w,ch,`${num}<div class="a" style="${RTL?'right':'left'}:${120*U}px;${RTL?'left':'right'}:${30*U}px;top:0;bottom:0;display:flex;align-items:center">${body(txt,(P?50:46)*U,CF)}</div>`,k);
   });
   return h;
 };
@@ -235,11 +525,11 @@ SC.compare=(sc,t,d)=>{
     const ph=P?'row':'column';
     const inner=`<div class="c" style="flex-direction:${ph};gap:${26*U}px;height:100%;padding:${26*U}px;box-sizing:border-box">
       ${o.img?`<div style="width:${(P?220:300)*U}px;height:${(P?220:230)*U}px;border-radius:${R*.7}px;overflow:hidden;flex:none"><img src="${o.img}" style="width:100%;height:100%;object-fit:cover"></div>`:emo(o.emo,(P?170:200)*U,`transform:scale(${eb(pr(t,t0+.1,.5))})`)}
-      <div style="text-align:center">${head(o.label||'',(P?64:68)*U,i?ACC2:ACC)}${o.sub?body(o.sub,(P?40:40)*U,MUTED,`margin-top:${8*U}px`):''}</div></div>`;
+      <div style="text-align:center">${head(o.label||'',(P?64:68)*U,i?ACC2C:ACCC)}${o.sub?body(o.sub,(P?40:40)*U,CM,`margin-top:${8*U}px`):''}</div></div>`;
     h+=card(pos[i][0],pos[i][1],cw,P?560*U:chh,inner,k,`border-color:${rgb(i?PAL.acc2:PAL.acc,.55)}`);
   });
   if(t>t2){const k=eb(pr(t,t2+.15,.4));const vx=P?CX:W/2, vy=P?CY-30*U:CY;
-    h+=`<div class="a c" style="left:${vx-62*U}px;top:${vy-62*U}px;width:${124*U}px;height:${124*U}px;border-radius:50%;background:linear-gradient(135deg,${ACC},${ACC2});transform:scale(${k}) rotate(${(1-k)*-90}deg);box-shadow:0 0 ${40*U}px ${rgb(PAL.acc,.6)};font-family:Lalezar;font-size:${54*U}px;color:${rgb(PAL.ink)}">VS</div>`;}
+    h+=`<div class="a c" style="left:${vx-62*U}px;top:${vy-62*U}px;width:${124*U}px;height:${124*U}px;border-radius:50%;${badgeSkin()}transform:scale(${k}) rotate(${(1-k)*-90}deg);font-family:Lalezar;font-size:${54*U}px">VS</div>`;}
   return h;
 };
 SC.flow=(sc,t,d)=>{
@@ -264,7 +554,7 @@ SC.flow=(sc,t,d)=>{
     const [x,y]=pts[i]; const s=(P?150:190)*U;
     const bw=P?W*.62:s*2.4, bx=P?x-s/2-(RTL?bw-s:0):x-bw/2;
     h+=`<div class="a" style="left:${bx}px;top:${y-s*(P?.5:.62)}px;width:${bw}px;display:flex;align-items:center;justify-content:${P?'flex-start':'center'};text-align:${P?'start':'center'};flex-direction:${P?'row':'column'};gap:${22*U}px;transform:scale(${k});opacity:${cl(k*1.4)}">
-      <div class="c" style="width:${s}px;height:${s}px;border-radius:50%;flex:none;background:${LIGHT?'#fff':'rgba(255,255,255,.07)'};border:${3*U}px solid ${rgb(PAL.acc,.7)};box-shadow:0 0 ${30*U}px ${rgb(PAL.acc,.45)}">${emo(it.emo,s*.6)}</div>
+      <div class="c" style="width:${s}px;height:${s}px;border-radius:50%;flex:none;${dotSkin(s)}">${emo(it.emo,s*.6)}</div>
       ${body(it.label||'',(P?50:42)*U,FG,`max-width:${P?bw-s-30*U:s*2.3}px`)}</div>`;
   });
   return h;
@@ -274,13 +564,13 @@ SC.fact=(sc,t,d)=>{
   const kb=eb(pr(t,0,.45)), k=eo(pr(t,.3,.5));
   const badge=sc.badge||D.didyou;
   const by=P?CY-520*U:CY-330*U;
-  h+=`<div class="a c" style="left:${CX-230*U}px;width:${460*U}px;top:${by}px;height:${92*U}px;border-radius:${46*U}px;background:linear-gradient(135deg,${ACC},${ACC2});transform:scale(${kb}) rotate(${(1-kb)*-8}deg);box-shadow:0 10px ${40*U}px ${rgb(PAL.acc,.5)};font-family:${HF};font-weight:900;font-size:${50*U}px;color:${rgb(PAL.ink)}">${esc(badge)}</div>`;
+  h+=`<div class="a c" style="left:${CX-230*U}px;width:${460*U}px;top:${by}px;height:${92*U}px;border-radius:${46*U}px;${badgeSkin()}transform:scale(${kb}) rotate(${(1-kb)*-8+(TPL==='comic'||TPL==='paper'?-3:0)}deg);font-family:${HF};font-weight:900;font-size:${50*U}px">${esc(badge)}</div>`;
   if(P){
     h+=media(sc,CX,CY-170*U,400*U,t,{delay:.15});
-    h+=card(W*.08,CY+90*U,W*.84,0,`<div class="c" style="padding:${34*U}px">${kinetic(sc.text,62*U,FG,t,.4,.06)}</div>`,k);
+    h+=card(W*.08,CY+90*U,W*.84,0,`<div class="c" style="padding:${34*U}px">${kinetic(sc.text,62*U,CF,t,.4,.06)}</div>`,k);
   } else {
     h+=media(sc,RTL?W*.27:W*.73,CY+40*U,420*U,t,{delay:.15,wide:!!sc.img});
-    h+=card(RTL?W*.5:W*.08,CY-110*U,W*.42,0,`${accent(k)}<div style="padding:${36*U}px ${44*U}px">${kinetic(sc.text,62*U,FG,t,.4,.06)}</div>`,k);
+    h+=card(RTL?W*.5:W*.08,CY-110*U,W*.42,0,`${accent(k)}<div style="padding:${36*U}px ${44*U}px">${kinetic(sc.text,62*U,CF,t,.4,.06)}</div>`,k);
   }
   return h;
 };
@@ -288,7 +578,7 @@ SC.outro=(sc,t,d)=>{
   let h='';
   const k=eb(pr(t,0,.6)), k2=eb(pr(t,.5,.5)), pulse=1+.05*Math.sin(t*6);
   const ay=P?CY-330*U:CY-250*U, as=(P?280:250)*U;
-  h+=`<div class="a" style="left:${CX-as/2}px;top:${ay-as/2}px;width:${as}px;height:${as}px;border-radius:50%;overflow:hidden;transform:scale(${k});border:${6*U}px solid ${ACC};box-shadow:0 0 ${60*U}px ${rgb(PAL.acc,.6)}"><img src="${D.avatar}" style="width:100%;height:100%;object-fit:cover"></div>`;
+  h+=`<div class="a" style="left:${CX-as/2}px;top:${ay-as/2}px;width:${as}px;height:${as}px;border-radius:50%;overflow:hidden;transform:scale(${k});border:${6*U}px solid ${TPL==='comic'?OL:ACC};box-shadow:${TPL==='comic'||TPL==='flat'?`${10*U}px ${10*U}px 0 ${TPL==='comic'?OL:ACC2}`:`0 0 ${60*U}px ${rgb(PAL.acc,.6)}`}"><img src="${D.avatar}" style="width:100%;height:100%;object-fit:cover"></div>`;
   h+=`<svg class="a" style="left:0;top:0;overflow:visible" width="${W}" height="${H}"><circle cx="${CX}" cy="${ay}" r="${as*.62+ (t*60*U)%(as*.5)}" fill="none" stroke="${ACC}" stroke-width="${3*U}" opacity="${1-((t*60*U)%(as*.5))/(as*.5)}"/></svg>`;
   h+=`<div class="a c" style="left:0;width:${W}px;top:${ay+as/2+30*U}px;opacity:${k}">${head(D.channel,(P?84:78)*U,FG)}</div>`;
   const bw=(P?520:460)*U, bh=(P?120:104)*U, byy=ay+as/2+(P?170:150)*U;
@@ -298,7 +588,7 @@ SC.outro=(sc,t,d)=>{
       box-shadow:0 12px ${40*U}px rgba(255,0,0,${clicked?0:.45});font-family:${HF};font-weight:900;font-size:${(P?60:54)*U}px;color:#fff;gap:${16*U}px">
       ${clicked?'✓ ':''}${esc(clicked?D.subscribed:D.subscribe)} ${emo(D.bell,(P?56:50)*U,`transform:rotate(${clicked?Math.sin(t*18)*18*Math.max(0,1-(t-clickT)):0}deg)`)}</div>`;
   if(t>clickT-.5 && t<clickT+.6){const q=pr(t,clickT-.5,.5);h+=`<div class="a" style="left:${CX+bw*.15+ (1-q)*120*U}px;top:${byy+bh*.55+(1-q)*120*U}px;width:${70*U}px;height:${70*U}px;transform:scale(${t>clickT?.85:1})">${emo(D.hand,70*U)}</div>`;}
-  if(sc.text){const k3=eo(pr(t,.9,.5));h+=card(P?W*.08:W*.22,byy+bh+(P?60:46)*U,P?W*.84:W*.56,0,`<div class="c" style="padding:${24*U}px">${body(sc.text,(P?48:44)*U,FG)}</div>`,k3);}
+  if(sc.text){const k3=eo(pr(t,.9,.5));h+=card(P?W*.08:W*.22,byy+bh+(P?60:46)*U,P?W*.84:W*.56,0,`<div class="c" style="padding:${24*U}px">${body(sc.text,(P?48:44)*U,CF)}</div>`,k3);}
   return h;
 };
 
@@ -346,6 +636,7 @@ function frame(T){
   else if(tr==='rise') tf=`translateY(${((1-ein)*.06-(1-eout)*.04)*H}px)`;
   else if(tr==='wipe' && ein<1){clip=`clip-path:circle(${ein*75}% at 50% ${CY/H*100}%);`; op=eout;}
   let out=`<div class="a" style="left:0;top:0;width:${W}px;height:${H}px;opacity:${op};transform:${tf};${clip}transform-origin:50% ${CY}px">${h}</div>`;
+  out+=drawChar(T);
   out+=subs(sc,t);
   // شريط علوي: اسم القناة + التقدم
   const pill=`<div class="a c" style="${RTL?'right':'left'}:${40*U}px;top:${(P?110:46)*U}px;height:${64*U}px;padding:0 ${28*U}px;border-radius:${32*U}px;background:${LIGHT?'rgba(255,255,255,.75)':'rgba(0,0,0,.35)'};border:${2*U}px solid ${rgb(PAL.acc,.7)};font-family:Lalezar;font-size:${38*U}px;color:${FG};gap:${12*U}px">

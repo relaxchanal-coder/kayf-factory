@@ -1,11 +1,13 @@
 name: مصنع كيف يعمل
 
-# كل سبت 1:17 ظهراً بتوقيت بغداد: يصنع فيديوهات الأسبوع القادم (الأحد → السبت)
+# كل جمعة 11:17 ليلاً بتوقيت بغداد: يصنع فيديوهات الأسبوع القادم (الأحد → السبت).
+# (كان السبت ظهراً، لكن GitHub يؤخّر المواعيد المجدولة أحياناً 8 ساعات، فقدّمناه يوماً
+#  حتى تكون الفيديوهات جاهزة قبل مهمة الرفع عصر السبت)
 # ويضعها في فرع videos مع manifest.json، ثم يرفعها Claude ويجدولها على يوتيوب.
 #   شورت 6:00 عصراً + شورت 11:59 ليلاً كل يوم، وطويل الاثنين والجمعة 6:00 عصراً
 on:
   schedule:
-    - cron: "17 10 * * 6"
+    - cron: "17 20 * * 5"
   workflow_dispatch:
     inputs:
       date:
@@ -57,7 +59,8 @@ jobs:
         run: |
           if [ -n "${{ github.event.inputs.rebuild }}" ]; then python factory/daily.py --rebuild ${{ github.event.inputs.rebuild }}; exit 0; fi
           ARGS="--days ${{ github.event.inputs.days || '7' }}"
-          if [ -n "${{ github.event.inputs.date }}" ]; then ARGS="$ARGS --date ${{ github.event.inputs.date }}"; fi
+          if [ -n "${{ github.event.inputs.date }}" ]; then ARGS="$ARGS --date ${{ github.event.inputs.date }}";
+          elif [ "${{ github.event_name }}" = "schedule" ]; then ARGS="$ARGS --date $(TZ=Asia/Baghdad date -d 'next sunday' +%F)"; fi
           python factory/daily.py $ARGS
 
       - name: نشر الفيديوهات في فرع videos

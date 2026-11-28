@@ -41,13 +41,19 @@ OPTIONS = {
     "progress": ["top", "bottom", "segments"],                    # شريط التقدم
     "tag": ["center", "corner"],                                  # مكان اسم القناة
     "radius": [0.3, 0.7, 1.0, 1.4],                               # استدارة البطاقات
+    # القالب: شكل البطاقات والإطارات والعناوين والزخارف كلها
+    "template": ["glass", "flat", "neon", "comic", "blueprint", "paper"],
+    # الشخصية الكرتونية المرافقة (مرسومة بالكود، تتكلم وترمش وتلوّح)
+    "character": ["robot", "owl", "astronaut", "cat", "bulb", "alien", "penguin", "dino"],
 }
 
 
 STRIDES = {"bg": 5, "gradient": 2, "particles": 3, "font": 1, "transition": 2, "subs": 2,
-           "frame": 1, "hook": 1, "progress": 2, "tag": 1, "radius": 3}
+           "frame": 1, "hook": 1, "progress": 2, "tag": 1, "radius": 3,
+           "template": 1, "character": 3}
 OFFSETS = {"bg": 0, "gradient": 1, "particles": 2, "font": 0, "transition": 3, "subs": 1,
-           "frame": 2, "hook": 0, "progress": 1, "tag": 1, "radius": 2}
+           "frame": 2, "hook": 0, "progress": 1, "tag": 1, "radius": 2,
+           "template": 2, "character": 0}
 
 
 def base_id(vid):
@@ -74,6 +80,11 @@ def pick(vid, script=None):
     st["palette"] = PALETTE_ORDER[(n * 5) % len(PALETTE_ORDER)]
     if PALETTES[st["palette"]][6] and st["subs"] == "pop":
         st["subs"] = "box"  # النص المحدّد على خلفية فاتحة أوضح داخل صندوق
+    if st["template"] == "neon" and PALETTES[st["palette"]][6]:
+        # النيون يحتاج خلفية داكنة: نأخذ أقرب لوحة داكنة
+        i = PALETTE_ORDER.index(st["palette"])
+        st["palette"] = next(PALETTE_ORDER[(i + j) % len(PALETTE_ORDER)] for j in range(1, 14)
+                             if not PALETTES[PALETTE_ORDER[(i + j) % len(PALETTE_ORDER)]][6])
     st.update((script or {}).get("style") or {})
     if st["palette"] not in PALETTES:
         st["palette"] = "cyan"
@@ -81,7 +92,7 @@ def pick(vid, script=None):
 
 
 def describe(st):
-    keys = ["palette", "bg", "gradient", "particles", "font", "transition", "subs", "frame",
+    keys = ["template", "character", "palette", "bg", "gradient", "particles", "font", "transition", "subs", "frame",
             "hook", "progress", "tag", "radius"]
     return ", ".join(f"{k}={st[k]}" for k in keys)
 

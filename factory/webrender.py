@@ -70,7 +70,7 @@ def build_data(W, H, st, timeline, total, lang):
     avatar = os.path.join(ROOT, "assets", "brand", f"avatar-{lang}.jpg")
     data = {
         "W": W, "H": H, "lang": lang, "total": total, "scenes": scenes,
-        "style": {k: st.get(k) for k in ("bg", "font", "transition", "subs", "progress", "radius")},
+        "style": {k: st.get(k) for k in ("bg", "font", "transition", "subs", "progress", "radius", "template", "character")},
         "palette": {"bg1": pal[0], "bg2": pal[1], "acc": pal[2], "acc2": pal[3], "fg": pal[4],
                     "ink": pal[5], "light": pal[6]},
         "channel": CHANNELS[lang], "avatar": _uri(avatar), "bell": _emo("🔔"), "hand": _emo("👆"),
