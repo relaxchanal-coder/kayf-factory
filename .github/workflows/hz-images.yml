@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 hz/fetch_imgs.py hz/${{ inputs.q }} img/${{ inputs.name }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "img-${{ inputs.name }}", path: img}
       - run: |
           git config user.name hz-bot; git config user.email hz-bot@users.noreply.github.com
           git fetch origin hz-img || true
