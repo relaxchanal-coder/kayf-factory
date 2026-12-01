@@ -10,7 +10,7 @@ import scenes as S
 ROOT = '/home/claude/tpl'
 SR = 48000
 LEAD, GAP, TAIL = 0.5, 0.42, 4.0
-TR = {'wipe': 0.5, 'glitch': 0.32, 'iris': 0.6}
+TR = {'wipe': 0.5, 'glitch': 0.32, 'iris': 0.6, 'wave': 0.6, 'push': 0.5}
 
 
 def episode(eid):
@@ -69,6 +69,26 @@ def transition(kind, prev, new, p, seed):
         out = np.where(m, new, prev)
         ring = ((_DIST > r - 5) & (_DIST < r + 5))
         out[ring] = (222, 170, 70)
+        return out
+    if kind == 'wave':
+        e = p * p * (3 - 2 * p)
+        xs = np.arange(W)
+        edge = (H * (1.08 - 1.16 * e) + 28 * np.sin(xs / 70.0 + p * 9)).astype(int)
+        yy = np.arange(H)[:, None]
+        m = (yy >= edge[None, :])[..., None]
+        out = np.where(m, new, prev)
+        band = (np.abs(yy - edge[None, :]) < 6)
+        out[band] = (230, 244, 250)
+        return out
+    if kind == 'push':
+        e = p * p * (3 - 2 * p)
+        off = int(W * e)
+        out = np.empty_like(new)
+        out[:, :W - off] = prev[:, off:] if off < W else prev[:, :0]
+        out[:, W - off:] = new[:, :off] if off > 0 else new[:, :0]
+        if 0 < off < W:
+            x = W - off
+            out[:, max(0, x - 10):x] = (out[:, max(0, x - 10):x] * 0.55).astype(np.uint8)
         return out
     # glitch
     amt = 1 - abs(p - 0.5) * 2
@@ -218,6 +238,40 @@ def music(theme, total):
             tclick += rng.exponential(0.35)
             c = rng.normal(0, 1, 90) * np.exp(-np.arange(90) / 12)
             add(out, c, tclick, 0.25)
+    elif theme == 'ocean':
+        tt = np.arange(n) / SR
+        chords = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]]
+        bar = 4.0
+        t = 0.0
+        ci = 0
+        while t < total:
+            for c in chords[ci % 4]:
+                add(out, note(hz(57 + c), bar * 1.1, 'pad'), t, 0.32)
+            add(out, note(hz(45 + chords[ci % 4][0]), bar * 1.1, 'pad'), t, 0.4)
+            for b in range(4):
+                if rng.random() < 0.55:
+                    add(out, note(hz(69 + chords[ci % 4][rng.integers(0, 3)]), 2.0, 'piano'), t + b, 0.16)
+            t += bar
+            ci += 1
+        surf = lowpass(rng.normal(0, 1, n), 500) * (0.5 + 0.5 * np.sin(2 * np.pi * tt / 7.0) ** 2)
+        out += surf * 0.25
+    elif theme == 'paper':
+        beat = 60 / 70
+        t = 0.0
+        k = 0
+        chords = [[0, 3, 7], [5, 8, 12], [-2, 2, 5], [3, 7, 10]]
+        while t < total:
+            tick = rng.normal(0, 1, 300) * np.exp(-np.arange(300) / 25)
+            add(out, lowpass(tick, 5000), t, 0.18)
+            if k % 4 == 0:
+                ch = chords[(k // 4) % 4]
+                for c in ch:
+                    add(out, note(hz(55 + c), beat * 4.2, 'pad'), t, 0.22)
+                add(out, note(hz(43 + ch[0]), beat * 4.2, 'pad'), t, 0.35)
+            if rng.random() < 0.45:
+                add(out, note(hz(67 + chords[(k // 4) % 4][rng.integers(0, 3)]), beat * 2, 'piano'), t, 0.2)
+            t += beat
+            k += 1
     else:
         bpm, root = 96, 52
         scale = [0, 1, 4, 5, 7, 8, 10, 12]
@@ -246,6 +300,10 @@ def sfx(theme, k):
         n = int(0.45 * SR)
         x = lowpass(rng.normal(0, 1, n), 1800) * np.sin(np.linspace(0, np.pi, n)) ** 2
         return x * 0.5
+    if theme in ('ocean', 'paper'):
+        n = int(0.6 * SR)
+        x = lowpass(rng.normal(0, 1, n), 900 if theme == 'ocean' else 2500) * np.sin(np.linspace(0, np.pi, n)) ** (1.5 if theme == 'ocean' else 6)
+        return x * (0.5 if theme == 'ocean' else 0.35)
     if theme == 'hazard':
         n = int(0.3 * SR)
         x = np.sign(rng.normal(0, 1, n)) * (rng.random(n) < 0.3) * np.exp(-np.arange(n) / SR * 10)

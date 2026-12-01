@@ -10,6 +10,8 @@ SW, SH = 1080, 1920
 ROOT = '/home/claude/tpl'
 
 SHORTS = {
+    'titanic': [('وفي الحادية عشرة وأربعين دقيقة، صاح', 'اللحظة التي اصطدمت فيها تيتانيك بالجبل الجليدي', 3)],
+    'suez': [('في خطابه الشهير', 'كلمة السرّ التي أمّمت قناة السويس', 2)],
     'korea': [('في صباحِ الخامسِ', 'حربٌ لم تنتهِ... منذ 1950!', 3), ('عندها قرّر ماك آرثر', 'مقامرة إنتشون: الإنزال الذي قلب الحرب', 3)],
     'chernobyl': [('بعد ستٍّ وثلاثين ثانية', 'الزرّ الذي فجّر تشيرنوبيل', 3), ('ففي صباح الثامنِ والعشرين', 'كيف اكتشف العالم كارثة تشيرنوبيل؟', 3)],
     'gulf': [('في الساعة الثانية من فجر', 'ليلة سقوط الكويت: 2 أغسطس 1990', 3), ('مرّت المهلة', 'الليلة التي شاهد فيها العالم حربًا على الهواء', 2)],
@@ -29,7 +31,7 @@ def find(items, prefix):
 
 
 def title_band(T, title):
-    n = T['name']
+    n = T['look']
     col = T['cink'] if n == 'cold' else ((0, 0, 0) if n == 'hazard' else T['a'])
     tb = text_block(title, T['ftitle'] if n != 'hazard' else T['fhead'], 76, col, 960, 1.25)
     band = Image.new('RGBA', (SW, tb.height + 90), (0, 0, 0, 0))
@@ -129,6 +131,8 @@ def make_short(eid, name, k_from, k_to, title, end_len=2.8):
 
 
 THUMB = {
+    'titanic': dict(img='t_depart', l1='السفينة التي', l2='قالوا إنها لا تغرق', flags=[], small='تيتانيك 1912'),
+    'suez': dict(img='s_title', l1='مصر في مواجهة', l2='ثلاثة جيوش', flags=['EGY'], small='أزمة السويس 1956'),
     'korea': dict(img='k_tank', l1='الحرب التي', l2='لم تنتهِ!', flags=['KOR', 'PRK'], small='1950 – 1953'),
     'chernobyl': dict(img='c_plant', l1='الليلة التي', l2='هزّت السوفييت', flags=[], small='تشيرنوبيل 1986', icon='rad'),
     'gulf': dict(img='g_fires', l1='من غزو الكويت', l2='إلى عاصفة الصحراء', flags=['IRQ', 'KWT'], small='حرب الخليج 1991'),
@@ -145,7 +149,7 @@ def thumb(eid):
     g[..., 3] = (np.clip((np.arange(1280)[None, :] - 300) / 700, 0, 1) * 225).astype(np.uint8)
     im.alpha_composite(Image.fromarray(g, 'RGBA'))
     d = ImageDraw.Draw(im)
-    l1 = text_img(cfg['l1'], T['ftitle'], 104, T['text'], stroke=4, sfill=(0, 0, 0, 255))
+    l1 = text_img(cfg['l1'], T['ftitle'], 104, (255, 255, 255) if T['name'] == 'paper' else T['text'], stroke=4, sfill=(0, 0, 0, 255))
     hl = T['r'] if T['name'] == 'cold' else T['a']
     l2 = text_img(cfg['l2'], T['ftitle'], 118, (255, 255, 255) if T['name'] == 'cold' else (0, 0, 0))
     x2 = 1240 - l2.width

@@ -9,7 +9,7 @@ IMG = '/home/claude/tpl/img/'
 
 # ---------- theme widgets ----------
 def card(T, w, h, kind='card'):
-    n = T['name']
+    n = T['look']
     if n == 'cold':
         im = Image.new('RGBA', (w, h), T['card'] + (255,))
         a = np.asarray(im).astype(np.int16)
@@ -39,7 +39,7 @@ def card(T, w, h, kind='card'):
 
 
 def tag_img(T, text, size=40):
-    n = T['name']
+    n = T['look']
     if n == 'cold':
         ti = text_img(text, T['fhead'], size, T['cink'])
         im = Image.new('RGBA', (ti.width + 50, ti.height + 22), T['card'] + (255,))
@@ -58,7 +58,7 @@ def tag_img(T, text, size=40):
 
 
 def head_col(T):
-    return T['cink'] if T['name'] == 'cold' else T['a']
+    return T['cink'] if T['look'] == 'cold' else T['a']
 
 
 def num_font(T, s):
@@ -69,7 +69,15 @@ def enter(T, base, im, cx, cy, t, t0, d=0.45, anchor='c', alpha=1.0):
     if im is None or t < t0:
         return
     p = prog(t, t0, d)
-    n = T['name']
+    n = T['look']
+    if T['enter'] == 'rise':
+        f = ease_out(p)
+        put(base, im, cx, cy + (1 - f) * 70, alpha * f, anchor=anchor)
+        return
+    if T['enter'] == 'stamp':
+        f = ease_out(p)
+        put(base, im, cx, cy, alpha * min(1, p * 3), scale=1.22 - 0.22 * f, anchor=anchor)
+        return
     if n == 'cold':
         f = ease_out(p)
         put(base, im, cx + (1 - f) * 110, cy, alpha * f, anchor=anchor)
@@ -118,7 +126,7 @@ def load_photo(key, name, w, h, night=False):
 
 
 def caption(T, text):
-    n = T['name']
+    n = T['look']
     ti = text_img(text, T['fbody'], 42, T['cink'] if n == 'cold' else T['text'])
     if n == 'cold':
         im = Image.new('RGBA', (ti.width + 80, ti.height + 30), T['card'] + (250,))
@@ -177,7 +185,7 @@ def draw_country(d, P, feat, fill, outline, width, bb):
 
 
 def map_label(T, text, size=50):
-    n = T['name']
+    n = T['look']
     if n == 'cold':
         return tag_img(T, text, size)
     col = T['a'] if n == 'night' else T['text']
@@ -190,7 +198,7 @@ def build_map(T, p, dur):
     bb = P.bbox()
     base = Image.new('RGBA', (MW, MH), T['sea'] + (255,))
     d = ImageDraw.Draw(base)
-    if T['name'] == 'night':
+    if T['look'] == 'night':
         for gx in range(0, MW, 90):
             d.line((gx, 0, gx, MH), fill=(14, 40, 44, 255))
         for gy in range(0, MH, 90):
@@ -206,7 +214,7 @@ def build_map(T, p, dur):
         for f in feats:
             if f['n'] == name:
                 draw_country(dl, P, f, T[key] + (235,), T['border'] + (255,), 3, bb)
-        if T['name'] == 'hazard' and key in ('a', 'r'):
+        if T['look'] == 'hazard' and key in ('a', 'r'):
             hat = Image.new('RGBA', (MW, MH), (0, 0, 0, 0))
             hd = ImageDraw.Draw(hat)
             for x in range(-MH, MW, 26):
@@ -263,7 +271,7 @@ def build_map(T, p, dur):
         n = np.array(Image.fromarray(rng.random((28, 28)).astype(np.float32)).resize((2 * R, 2 * R), Image.BICUBIC))
         a = np.clip((1 - r) * 1.6 + (n - 0.5) * 0.9, 0, 1) ** 1.3
         cl = np.zeros((2 * R, 2 * R, 4), np.uint8)
-        cl[..., :3] = T['a'] if T['name'] != 'cold' else T['r']
+        cl[..., :3] = T['a'] if T['look'] != 'cold' else T['r']
         cl[..., 3] = (a * 150).astype(np.uint8)
         cloud = (Image.fromarray(cl, 'RGBA').filter(ImageFilter.GaussianBlur(30)), cx, cy, g)
     troops = [P(*q) for q in p.get('troops', [])]
@@ -307,9 +315,11 @@ def build_map(T, p, dur):
                 continue
             seg = _partial(pts, f)
             if style == 'dash':
-                _dashed(dr, seg, T['a'] if T['name'] != 'cold' else T['card'], 6, 22, 14)
+                _dashed(dr, seg, T['cink'] if T['name'] == 'paper' else (T['a'] if T['look'] != 'cold' else T['card']), 6, 22, 14)
             elif style == 'front':
                 dr.line(seg, fill=T['r'] + (255,), width=10, joint='curve')
+            elif style == 'canal':
+                dr.line(seg, fill=(30, 110, 200, 255), width=12, joint='curve')
             elif style == 'river':
                 dr.line(seg, fill=(90, 170, 230, 255), width=6, joint='curve')
             elif style == 'dmz':
@@ -335,7 +345,7 @@ def build_map(T, p, dur):
             t0 = 0.6 + 0.3 * k
             if t >= t0:
                 r = 13 * back_out(prog(t, t0, 0.35))
-                dr.ellipse((x - r, y - r, x + r, y + r), fill=T['r'] + (255,) if T['name'] != 'hazard' else T['a'] + (255,),
+                dr.ellipse((x - r, y - r, x + r, y + r), fill=T['r'] + (255,) if T['look'] != 'hazard' else T['a'] + (255,),
                            outline=(255, 255, 255, 255), width=4)
             if pi:
                 enter(T, im, pi, x, y - 80, t, t0 + 0.1)
@@ -408,11 +418,43 @@ def _dashed(dr, pts, col, wd, on, off):
 
 
 # ---------- simple scene kinds ----------
+def build_title_paper(T, p, dur):
+    ph = load_photo(p['img'], 'paper', 1180, 560) if p.get('img') else None
+    mast = text_img('معلومات الأرض', 'amiri', 64, T['cink'])
+    big = text_img(p['h'], T['ftitle'], 150 if len(p['h']) < 14 else 112, T['cink'])
+    sub = text_img(p['s'], num_font(T, p['s']), 64, T['a'])
+    edition = text_img('عدد خاص', T['fhead'], 36, T['card'])
+    ed = Image.new('RGBA', (edition.width + 40, edition.height + 16), T['a'] + (255,))
+    ed.alpha_composite(edition, (20, 8))
+    frame = None
+    if ph is not None:
+        frame = Image.new('RGBA', (ph.width + 16, ph.height + 16), T['cink'] + (255,))
+        frame.alpha_composite(ph, (8, 8))
+
+    def draw(t):
+        im = bg_frame(T, t)
+        d = ImageDraw.Draw(im)
+        enter(T, im, mast, W / 2, 110, t, 0.0, 0.3)
+        f = ease_out(prog(t, 0.1, 0.5))
+        d.line((W / 2 - 800 * f, 160, W / 2 + 800 * f, 160), fill=T['cink'] + (255,), width=3)
+        enter(T, im, big, W / 2, 270, t, 0.25, 0.4)
+        enter(T, im, ed, W - 230, 110, t, 0.5, 0.3)
+        if frame is not None:
+            enter(T, im, frame, W / 2, 690, t, 0.55, 0.5)
+            enter(T, im, sub, W - 260, 960, t, 0.9, 0.3)
+        else:
+            enter(T, im, sub, W / 2, 470, t, 0.6, 0.3)
+        return camera(im, t, dur, 1.0, 1.04)
+    return draw
+
+
 def build_title(T, p, dur):
+    if T['name'] == 'paper':
+        return build_title_paper(T, p, dur)
     ph = load_photo(p['img'], T['name'], int(W * 1.12), int(H * 1.12)) if p.get('img') else None
     big = text_img(p['h'], T['ftitle'], 170 if len(p['h']) < 14 else 130, T['text'], stroke=3, sfill=(0, 0, 0, 160))
     sub = text_img(p['s'], num_font(T, p['s']), 70, T['a'])
-    n = T['name']
+    n = T['look']
 
     def draw(t):
         if ph is not None:
@@ -444,7 +486,7 @@ def build_title(T, p, dur):
 def build_text(T, p, dur):
     hc = head_col(T)
     h = text_block(p['h'], T['fhead'], 104, hc, 1300)
-    sub = text_block(p['sub'], T['fbody'], 52, T['cink'] if T['name'] == 'cold' else T['text'], 1300) if p.get('sub') else None
+    sub = text_block(p['sub'], T['fbody'], 52, T['cink'] if T['look'] == 'cold' else T['text'], 1300) if p.get('sub') else None
     cw = max(h.width, sub.width if sub else 0) + 200
     ch = h.height + (sub.height + 60 if sub else 0) + 190
     extra = None
@@ -484,7 +526,7 @@ def build_text(T, p, dur):
 
 
 def build_date(T, p, dur):
-    n = T['name']
+    n = T['look']
     has_date = bool(p.get('d'))
     pieces = []
     if has_date:
@@ -544,7 +586,7 @@ def build_photo(T, p, dur):
     cap = caption(T, p['cap']) if p.get('cap') else None
     badge = None
     if p.get('badge'):
-        bt = text_img(p['badge'], num_font(T, p['badge']), 110, T['cink'] if T['name'] == 'cold' else T['a'])
+        bt = text_img(p['badge'], num_font(T, p['badge']), 110, T['cink'] if T['look'] == 'cold' else T['a'])
         badge = shadow(card(T, bt.width + 90, bt.height + 70))
         badge.alpha_composite(bt, (badge.width // 2 - bt.width // 2, badge.height // 2 - bt.height // 2 + 6))
     mv = p.get('move', 'in')
@@ -571,10 +613,10 @@ def _count(s, f):
 
 
 def build_stat(T, p, dur):
-    n = T['name']
-    col = T['a'] if n != 'cold' else T['card']
+    n = T['look']
+    col = T['card'] if T['name'] == 'cold' else T['a']
     lab = text_block(p['lab'], T['fbody'], 58, T['text'], 1400)
-    ph = load_photo(p['img'], n, W, H) if p.get('img') else None
+    ph = load_photo(p['img'], T['name'], W, H) if p.get('img') else None
     fl = [flag(c, 150) for c in p.get('flags', [])]
     ic = p.get('icon')
     grid = p.get('grid')
@@ -617,7 +659,7 @@ def build_stat(T, p, dur):
 def silhouette(T, w, h):
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    c = {'cold': (90, 104, 122), 'hazard': (70, 74, 64), 'night': (30, 70, 52)}[T['name']] + (255,)
+    c = {'cold': (90, 104, 122), 'hazard': (70, 74, 64), 'night': (30, 70, 52), 'ocean': (40, 80, 100), 'paper': (150, 140, 128)}.get(T['name'], (90, 104, 122)) + (255,)
     d.ellipse((w * 0.32, h * 0.12, w * 0.68, h * 0.55), fill=c)
     d.chord((w * 0.08, h * 0.58, w * 0.92, h * 1.45), 180, 360, fill=c)
     d.rectangle((w * 0.43, h * 0.5, w * 0.57, h * 0.64), fill=c)
@@ -625,7 +667,7 @@ def silhouette(T, w, h):
 
 
 def person_card(T, name, role, code):
-    n = T['name']
+    n = T['look']
     cw, chh = 560, 700
     cd = card(T, cw, chh)
     d = ImageDraw.Draw(cd)
@@ -657,7 +699,7 @@ def build_figure(T, p, dur):
         for i, cd in enumerate(cards):
             x = W / 2 + ((k - 1) / 2 - i) * 640
             enter(T, im, cd, x, H / 2 - (20 if tag else 0), t, 0.1 + i * 0.35, 0.5)
-            if T['name'] == 'night' and t > 0.5:
+            if T['look'] == 'night' and t > 0.5:
                 d = ImageDraw.Draw(im)
                 yy = H / 2 - 290 + ((t * 160 + i * 90) % 380)
                 d.line((x - 210, yy, x + 210, yy), fill=T['b'] + (120,), width=3)
@@ -679,7 +721,7 @@ def build_vs(T, p, dur):
         code, title, sub = p[key]
         em = _emblem(T, code, 330)
         ti = text_block(title, T['fhead'], 70, head_col(T), 700)
-        su = text_block(sub, T['fbody'], 46, T['cink'] if T['name'] == 'cold' else T['text'], 700)
+        su = text_block(sub, T['fbody'], 46, T['cink'] if T['look'] == 'cold' else T['text'], 700)
         cd = shadow(card(T, 780, 760))
         sides.append((cd, em, ti, su))
     ic = icon(p['icon'], 150, T['a']) if p.get('icon') else None
@@ -754,7 +796,7 @@ def build_timeline(T, p, dur):
             g = ease_io(prog(t, 0.9, 1.4))
             if g > 0:
                 xa, xb = X(a), X(a + (b - a) * g)
-                d.rectangle((xb, Y - 34, xa, Y + 34), fill=T['r'] + (230,) if T['name'] != 'night' else T['a'] + (220,))
+                d.rectangle((xb, Y - 34, xa, Y + 34), fill=T['r'] + (230,) if T['look'] != 'night' else T['a'] + (220,))
             if lab:
                 enter(T, im, lab, (X(a) + X(b)) / 2, Y - 140, t, 1.2)
         for k, (yr, li) in enumerate(marks):
@@ -784,7 +826,7 @@ def build_icons(T, p, dur):
             gap = sz + 30
             for k in range(cnt):
                 x = W / 2 + (cnt - 1) / 2 * gap - k * gap
-                col = T['c'] if dimc else (T['r'] if T['name'] == 'cold' and name in ('soldier', 'tank') else T['a'])
+                col = T['c'] if dimc else (T['r'] if T['look'] == 'cold' and name in ('soldier', 'tank') else T['a'])
                 if off and t > 1.6 + k * 0.5:
                     col = T['c']
                 enter(T, im, icon(name, sz, col), x, cy, t, 0.2 + ri * 0.5 + k * 0.09, 0.3)
@@ -796,7 +838,7 @@ def build_icons(T, p, dur):
 def build_list(T, p, dur):
     items = p['items']
     upto = p.get('upto', len(items))
-    h = text_img(p['h'], T['fhead'], 88, T['a'] if T['name'] != 'cold' else T['text'])
+    h = text_img(p['h'], T['fhead'], 88, T['a'] if T['look'] != 'cold' else T['text'])
     rows = [text_img(s, T['fbody'], 60, T['text']) for s in items]
     fl = flag(p['flag'], 150) if p.get('flag') else None
     warn = p.get('warn')
@@ -819,10 +861,10 @@ def build_list(T, p, dur):
             if show and t > t0:
                 xm = 1540
                 if warn:
-                    put(im, icon('rad', 64, T['a']) if T['name'] == 'hazard' else icon('flag_down', 64, T['r']), xm, y, ease_out(prog(t, t0, 0.3)))
+                    put(im, icon('rad', 64, T['a']) if T['look'] == 'hazard' else icon('flag_down', 64, T['r']), xm, y, ease_out(prog(t, t0, 0.3)))
                 else:
                     r = 16
-                    d.ellipse((xm - r, y - r, xm + r, y + r), fill=(T['r'] if T['name'] == 'cold' else T['a']) + (255,))
+                    d.ellipse((xm - r, y - r, xm + r, y + r), fill=(T['r'] if T['look'] == 'cold' else T['a']) + (255,))
             if show:
                 enter(T, im, ti, 1480, y, t, t0, anchor='r', alpha=a)
         return camera(im, t, dur, 1.0, 1.03)
@@ -839,7 +881,7 @@ def build_quote(T, p, dur):
         enter(T, im, mk, W - 300, 300, t, 0.05)
         n = len(p['q'])
         f = prog(t, 0.3, max(1.0, min(dur * 0.5, n * 0.05)))
-        if T['name'] == 'hazard':
+        if T['look'] == 'hazard':
             sub = p['q'][:max(1, int(n * f))]
             q2 = text_block(sub, T['fhead'], 80, T['text'], 1400)
             put(im, q2, W / 2, H / 2 - 30, 1)
@@ -856,11 +898,11 @@ def build_quote(T, p, dur):
 def build_bars(T, p, dur):
     items = p['items']
     vmax = max(v for _, _, v, _ in items)
-    h = text_img(p['h'], T['fhead'], 80, T['a'] if T['name'] != 'cold' else T['text'])
+    h = text_img(p['h'], T['fhead'], 80, T['a'] if T['look'] != 'cold' else T['text'])
     rows = []
     for code, lab, v, disp in items:
         rows.append((flag(code, 110) if code in FLAG_CODES else None, text_img(lab, T['fhead'], 54, T['text']), v / vmax,
-                     text_img(disp, num_font(T, disp), 54, T['a'] if T['name'] != 'cold' else T['card'])))
+                     text_img(disp, num_font(T, disp), 54, T['card'] if T['name'] == 'cold' else T['a'])))
     XR, XL = 1340, 660
 
     def draw(t):
@@ -879,7 +921,7 @@ def build_bars(T, p, dur):
             g = ease_out(prog(t, t0 + 0.2, 1.2)) * max(fr, 0.012)
             if g > 0:
                 xl = XR - (XR - XL) * g
-                col = T['r'] if (T['name'] == 'cold' or k == n - 1) else T['a']
+                col = T['r'] if (T['look'] == 'cold' or k == n - 1) else T['a']
                 d.rectangle((xl, y - 40, XR, y + 40), fill=col + (255,))
                 put(im, vi, xl - 30, y, ease_out(prog(t, t0 + 0.6, 0.4)), anchor='r')
         return camera(im, t, dur, 1.0, 1.03)
@@ -1057,7 +1099,7 @@ def build_cycle(T, p, dur):
 
 def _node(T, s, big=False):
     w = 520 if big else 470
-    ti = text_block(s, T['fhead'], 58 if big else 48, T['cink'] if T['name'] == 'cold' else T['text'], w - 60)
+    ti = text_block(s, T['fhead'], 58 if big else 48, T['cink'] if T['look'] == 'cold' else T['text'], w - 60)
     cd = card(T, w, ti.height + 110)
     cd.alpha_composite(ti, (w // 2 - ti.width // 2, 60))
     return cd
@@ -1098,9 +1140,9 @@ def build_nightsky(T, p, dur):
     rng = np.random.default_rng(11)
     sky = np.zeros((H, W, 3), np.float32)
     g = np.linspace(0, 1, H)[:, None]
-    sky[..., 0] = 4 + 10 * g
-    sky[..., 1] = 14 + 34 * g
-    sky[..., 2] = 10 + 22 * g
+    c0, c1 = ((4, 14, 10), (14, 48, 32)) if T['name'] == 'night' else (tuple(int(v * 0.6) for v in T['bg']), T['bg2'])
+    for ch in range(3):
+        sky[..., ch] = c0[ch] + (c1[ch] - c0[ch]) * g
     base = Image.fromarray(sky.astype(np.uint8)).convert('RGBA')
     d = ImageDraw.Draw(base)
     x = 0
@@ -1113,6 +1155,16 @@ def build_nightsky(T, p, dur):
         if rng.random() < 0.12:
             d.rectangle((x + bw / 2 - 8, H - bh - 200, x + bw / 2 + 8, H - bh), fill=(2, 8, 6, 255))
         x += bw
+    rockets = p.get('mode') == 'rockets' or T['name'] == 'ocean'
+    if rockets:
+        d.rectangle((0, H - 260, W, H), fill=(4, 14, 22, 255))
+        d.polygon([(560, H - 300), (1420, H - 300), (1380, H - 250), (600, H - 250)], fill=(10, 10, 12, 255))
+        for k in range(4):
+            x = 760 + k * 140
+            d.rectangle((x, H - 400 - k * 6, x + 50, H - 300), fill=(12, 12, 14, 255))
+        for k in range(40):
+            x = 620 + k * 19
+            d.ellipse((x - 3, H - 285, x + 3, H - 279), fill=(255, 220, 140, 255))
     tr = rng.random((90, 4))
     live = Image.new('RGBA', (230, 70), (0, 0, 0, 0))
     ld = ImageDraw.Draw(live)
@@ -1120,6 +1172,31 @@ def build_nightsky(T, p, dur):
     lt = text_img('مباشر', T['fhead'], 42, (255, 255, 255))
     live.alpha_composite(lt, (150 - lt.width // 2 - 20, 35 - lt.height // 2))
     cap = caption(T, p['cap'])
+
+    def draw_rockets(t):
+        im = base.copy()
+        d = ImageDraw.Draw(im)
+        for k in range(3):
+            per = 3.2
+            tt = (t + k * 1.1) % per
+            x = 900 + (k - 1) * 120
+            if tt < 1.2:
+                y = H - 400 - tt / 1.2 * 520
+                d.line((x, y, x, y + 60), fill=(255, 255, 240, 220), width=4)
+            else:
+                g = (tt - 1.2) / (per - 1.2)
+                cy = H - 920
+                for j in range(18):
+                    a = j / 18 * 2 * math.pi
+                    rr = 30 + 240 * ease_out(g)
+                    px, py = x + rr * math.cos(a), cy + rr * math.sin(a) + 120 * g * g
+                    r = 6 * (1 - g) + 1
+                    d.ellipse((px - r, py - r, px + r, py + r), fill=(255, 255, 255, int(255 * (1 - g))))
+        enter(T, im, cap, W - 80, H - 130, t, 0.6, anchor='r')
+        return im
+
+    if rockets:
+        return draw_rockets
 
     def draw(t):
         im = base.copy()
@@ -1144,7 +1221,123 @@ def build_nightsky(T, p, dur):
     return draw
 
 
-BUILD = {'title': build_title, 'text': build_text, 'date': build_date, 'map': build_map, 'photo': build_photo, 'stat': build_stat,
+def ship_img(T, L=1300):
+    H2 = int(L * 0.42)
+    im = Image.new('RGBA', (L, H2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    base = H2 * 0.78
+    d.polygon([(0, base - 70), (L, base - 70), (L * 0.985, H2), (L * 0.03, H2)], fill=(18, 18, 20, 255))
+    d.polygon([(0, base - 70), (L, base - 70), (L * 0.997, base - 40), (L * 0.004, base - 40)], fill=(150, 30, 30, 255))
+    d.rectangle((L * 0.1, base - 150, L * 0.9, base - 70), fill=(236, 236, 230, 255))
+    d.rectangle((L * 0.2, base - 190, L * 0.8, base - 150), fill=(228, 228, 222, 255))
+    for k in range(14):
+        x = L * 0.12 + k * L * 0.055
+        d.rectangle((x, base - 120, x + 14, base - 106), fill=(40, 60, 80, 255))
+    for k in range(4):
+        x = L * (0.3 + k * 0.13)
+        d.polygon([(x, base - 190), (x + 52, base - 190), (x + 62, base - 330), (x + 10, base - 330)], fill=(214, 168, 90, 255))
+        d.polygon([(x + 8, base - 300), (x + 60, base - 300), (x + 62, base - 330), (x + 10, base - 330)], fill=(20, 20, 20, 255))
+    d.line((L * 0.12, base - 190, L * 0.15, base - 420), fill=(30, 30, 30, 255), width=5)
+    d.line((L * 0.86, base - 190, L * 0.83, base - 420), fill=(30, 30, 30, 255), width=5)
+    return im
+
+
+def build_ship(T, p, dur):
+    st = p['state']
+    lab = tag_img(T, p['lab'], 46) if p.get('lab') else None
+    L = 1300
+    sh = ship_img(T, L)
+    SX = W / 2
+    sea_y = 670
+    YC = 507
+    HT = YC - sh.height / 2 + sh.height * 0.78 - 70
+    HB = YC + sh.height / 2
+    SY = HT
+    rng = np.random.default_rng(4)
+    bub = rng.random((50, 3))
+    berg = Image.new('RGBA', (360, 420), (0, 0, 0, 0))
+    ImageDraw.Draw(berg).polygon([(20, 420), (90, 160), (150, 60), (210, 120), (260, 40), (330, 250), (350, 420)], fill=(226, 240, 246, 255))
+
+    def sea(im, t):
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, sea_y, W, H), fill=(4, 30, 48, 235))
+        for k in range(6):
+            y = sea_y + 10 + k * 40
+            pts = [(x, y + 6 * math.sin(x / 90 + t * 1.5 + k)) for x in range(0, W + 30, 30)]
+            d.line(pts, fill=(30, 90, 120, 255), width=2)
+
+    def draw(t):
+        im = bg_frame(T, t)
+        d = ImageDraw.Draw(im)
+        if st in ('side', 'compartments', 'flood'):
+            x = SX + (1 - ease_out(prog(t, 0, 1.2))) * 900 if st == 'side' else SX
+            put(im, sh, x, YC, 1)
+            sea(im, t)
+            if st == 'side' and t > 1.2:
+                f = ease_out(prog(t, 1.2, 0.6))
+                y = HB + 40
+                d.line((x - L / 2 * f, y, x + L / 2 * f, y), fill=T['a'] + (255,), width=4)
+                for sgn in (-1, 1):
+                    d.line((x + sgn * L / 2 * f, y - 16, x + sgn * L / 2 * f, y + 16), fill=T['a'] + (255,), width=4)
+            if st in ('compartments', 'flood'):
+                x0 = SX - L / 2 + L * 0.03
+                wseg = (L * 0.95) / 16
+                for k in range(16):
+                    xx = x0 + k * wseg
+                    if st == 'compartments' and t > 0.4 + k * 0.12:
+                        d.line((xx, HT + 4, xx, HB - 4), fill=T['b'] + (255,), width=4)
+                    if st == 'flood':
+                        d.line((xx, HT + 4, xx, HB - 4), fill=T['b'] + (160,), width=3)
+                if st == 'flood':
+                    for k in range(5):
+                        f = ease_io(prog(t, 0.4 + k * 0.35, 0.9))
+                        xx = SX + L / 2 - L * 0.02 - (k + 1) * wseg
+                        d.rectangle((xx, HB - 4 - (HB - HT - 8) * f, xx + wseg - 4, HB - 4), fill=(40, 130, 220, 200))
+        elif st in ('iceberg', 'hit'):
+            g = prog(t, 0, dur)
+            bx = 300 + (180 if st == 'hit' else 0) + (1 - g) * (500 if st == 'iceberg' else 60)
+            put(im, sh, SX + 320 - g * (180 if st == 'iceberg' else 40), YC, 1)
+            put(im, berg, bx, sea_y - 150, 1)
+            sea(im, t)
+            if st == 'iceberg' and int(t * 4) % 2 == 0 and t > 1.0:
+                d.rectangle((0, 0, W, 16), fill=T['r'] + (255,))
+                d.rectangle((0, H - 16, W, H), fill=T['r'] + (255,))
+            if st == 'hit':
+                for k in range(5):
+                    f = ease_out(prog(t, 0.5 + k * 0.25, 0.3))
+                    x = SX - 300 + k * 70
+                    d.line((x, HT + 90, x + 50 * f, HT + 105), fill=(240, 60, 40, 255), width=7)
+                if t < 1.2:
+                    for k in range(18):
+                        a = rng.random() * 6.28
+                        r = 30 + rng.random() * 90
+                        d.ellipse((bx + 120 + r * math.cos(a) - 4, SY + 60 + r * math.sin(a) - 4, bx + 120 + r * math.cos(a) + 4, SY + 60 + r * math.sin(a) + 4), fill=(240, 250, 255, 220))
+        elif st == 'tilt':
+            ang = 3 + 9 * ease_io(prog(t, 0, dur))
+            rs = sh.rotate(ang, expand=True, resample=Image.BICUBIC)
+            put(im, rs, SX, YC + ang * 8, 1)
+            sea(im, t)
+        elif st == 'break':
+            g = prog(t, 0.5, max(1.0, dur - 1.0))
+            left = sh.crop((0, 0, int(L * 0.58), sh.height))
+            right = sh.crop((int(L * 0.58), 0, L, sh.height))
+            a1 = 12 + 25 * ease_io(g)
+            a2 = 12 + 50 * ease_io(min(1, g * 1.4))
+            put(im, left.rotate(a1, expand=True, resample=Image.BICUBIC), SX - 170, YC + 40 + 600 * g * g, 1)
+            put(im, right.rotate(a2, expand=True, resample=Image.BICUBIC), SX + 330, YC - 40 * g + 420 * max(0, g - 0.4) ** 2 * 2, 1)
+            sea(im, t)
+            for bx, by, bs in bub:
+                yy = H - ((by + t * (0.3 + bs * 0.4)) % 1) * (H - sea_y)
+                xx = SX - 300 + bx * 700
+                r = 3 + bs * 7
+                d.ellipse((xx - r, yy - r, xx + r, yy + r), outline=(200, 230, 255, 200), width=2)
+        if lab:
+            enter(T, im, lab, 380, 170, t, 0.3)
+        return im
+    return draw
+
+
+BUILD = {'ship': build_ship, 'title': build_title, 'text': build_text, 'date': build_date, 'map': build_map, 'photo': build_photo, 'stat': build_stat,
          'figure': build_figure, 'vs': build_vs, 'flags': build_flags, 'timeline': build_timeline, 'icons': build_icons,
          'list': build_list, 'quote': build_quote, 'bars': build_bars, 'chart': build_chart, 'reactor': build_reactor,
          'cycle': build_cycle, 'gauge': build_gauge, 'nightsky': build_nightsky}

@@ -112,5 +112,59 @@
   "license": "Public domain",
   "artist": "NASA / ISS Expedition 38",
   "page": "https://images.nasa.gov/details/iss038e038300"
+ },
+ "t_depart": {
+  "title": "File:RMS Titanic 3.jpg",
+  "license": "Public domain",
+  "artist": "Francis Godolphin Osbourne Stuart",
+  "page": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg"
+ },
+ "t_stairs": {
+  "title": "File:Grand Staircase aboard the RMS Olympic (William H. Rau 1911).jpg",
+  "license": "Public domain",
+  "artist": "William H. Rau",
+  "page": "https://commons.wikimedia.org/wiki/File:Grand_Staircase_aboard_the_RMS_Olympic_(William_H._Rau_1911).jpg"
+ },
+ "t_iceberg": {
+  "title": "File:Titanic iceberg.jpg",
+  "license": "Public domain",
+  "artist": "The chief steward of the liner Prinz Adalbert",
+  "page": "https://commons.wikimedia.org/wiki/File:Titanic_iceberg.jpg"
+ },
+ "t_carpathia": {
+  "title": "File:RMS Carpathia.jpg",
+  "license": "Public domain",
+  "artist": "Unknown authorUnknown author",
+  "page": "https://commons.wikimedia.org/wiki/File:RMS_Carpathia.jpg"
+ },
+ "t_wreck": {
+  "title": "File:Titanic wreck bow.jpg",
+  "license": "Public domain",
+  "artist": "Courtesy of NOAA/Institute for Exploration/University of Rhode Island (NOAA/IFE/URI).",
+  "page": "https://commons.wikimedia.org/wiki/File:Titanic_wreck_bow.jpg"
+ },
+ "s_title": {
+  "title": "File:Port Said from air.jpg",
+  "license": "Public domain",
+  "artist": "Fleet Air Arm official photographer",
+  "page": "https://commons.wikimedia.org/wiki/File:Port_Said_from_air.jpg"
+ },
+ "s_canal2": {
+  "title": "File:Ever Given in Suez Canal viewed from ISS.jpg",
+  "license": "Public domain",
+  "artist": "NASA JSC ISS image library",
+  "page": "https://commons.wikimedia.org/wiki/File:Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg"
+ },
+ "s_portsaid": {
+  "title": "File:British tanks in Port Said.jpg",
+  "license": "Public domain",
+  "artist": "Unknown authorUnknown author",
+  "page": "https://commons.wikimedia.org/wiki/File:British_tanks_in_Port_Said.jpg"
+ },
+ "s_dam": {
+  "title": "File:Aswan High Dam-1.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "شرف الدين",
+  "page": "https://commons.wikimedia.org/wiki/File:Aswan_High_Dam-1.jpg"
  }
 }

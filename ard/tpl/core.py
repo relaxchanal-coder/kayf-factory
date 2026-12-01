@@ -8,6 +8,8 @@ FD = '/home/claude/tpl/fonts/'
 VF = '/home/claude/vox/fonts/'
 FONTS = {'changa': FD + 'changa.ttf', 'changa8': FD + 'changa8.ttf', 'messiri': FD + 'messiri.ttf', 'reem': FD + 'reem.ttf',
          'rakkas': FD + 'rakkas.ttf', 'tajawal': FD + 'tajawal.ttf', 'tajawal5': FD + 'tajawal5.ttf',
+         'amiri': FD + 'amiri.ttf', 'lemonada': FD + 'lemonada.ttf', 'marhey': FD + 'marhey.ttf', 'ruqaa': FD + 'ruqaa.ttf',
+         'mada': FD + 'mada.ttf', 'mada9': FD + 'mada9.ttf',
          'oswald': VF + 'Oswald.ttf', 'plexb': VF + 'IBMPlexSansArabic-Bold.ttf', 'kufi': VF + 'NotoKufi.ttf'}
 
 
@@ -142,15 +144,23 @@ def rounded(w, h, r, fill, outline=None, width=0):
 
 # ---------- themes ----------
 THEMES = {
-    'cold': dict(name='cold', bg=(19, 35, 58), bg2=(31, 55, 88), text=(238, 230, 212), dim=(150, 165, 185),
+    'cold': dict(name='cold', look='cold', bg=(19, 35, 58), bg2=(31, 55, 88), text=(238, 230, 212), dim=(150, 165, 185),
                  card=(236, 228, 210), cink=(26, 30, 38), a=(214, 176, 92), b=(109, 150, 196), r=(206, 55, 46), c=(176, 172, 160),
                  sea=(20, 38, 62), land=(56, 74, 98), border=(16, 26, 42), coast=(120, 140, 165),
                  ftitle='reem', fhead='changa8', fbody='tajawal5', fnum='oswald', trans='wipe', enter='slide', grain=8),
-    'hazard': dict(name='hazard', bg=(16, 17, 14), bg2=(32, 34, 28), text=(240, 238, 228), dim=(150, 152, 140),
+    'hazard': dict(name='hazard', look='hazard', bg=(16, 17, 14), bg2=(32, 34, 28), text=(240, 238, 228), dim=(150, 152, 140),
                    card=(34, 36, 30), cink=(240, 238, 228), a=(244, 208, 40), b=(150, 226, 88), r=(232, 72, 52), c=(105, 110, 98),
                    sea=(18, 22, 22), land=(44, 48, 42), border=(78, 84, 72), coast=(96, 104, 90),
                    ftitle='changa8', fhead='changa8', fbody='tajawal5', fnum='oswald', trans='glitch', enter='flicker', grain=7),
-    'night': dict(name='night', bg=(6, 20, 16), bg2=(12, 38, 30), text=(232, 242, 226), dim=(140, 170, 150),
+    'ocean': dict(name='ocean', look='night', bg=(6, 24, 38), bg2=(12, 52, 72), text=(234, 244, 248), dim=(140, 176, 190),
+                  card=(10, 40, 58), cink=(234, 244, 248), a=(228, 192, 112), b=(124, 212, 232), r=(218, 78, 62), c=(104, 138, 150),
+                  sea=(8, 36, 54), land=(36, 64, 72), border=(76, 116, 126), coast=(110, 160, 170),
+                  ftitle='ruqaa', fhead='messiri', fbody='mada', fnum='oswald', trans='wave', enter='rise', grain=6),
+    'paper': dict(name='paper', look='cold', bg=(236, 228, 208), bg2=(244, 238, 222), text=(30, 28, 26), dim=(112, 102, 92),
+                  card=(252, 250, 244), cink=(30, 28, 26), a=(200, 58, 38), b=(36, 66, 108), r=(200, 58, 38), c=(206, 192, 160),
+                  sea=(206, 218, 222), land=(238, 228, 206), border=(122, 112, 96), coast=(122, 112, 96),
+                  ftitle='amiri', fhead='mada9', fbody='mada', fnum='oswald', trans='push', enter='stamp', grain=5),
+    'night': dict(name='night', look='night', bg=(6, 20, 16), bg2=(12, 38, 30), text=(232, 242, 226), dim=(140, 170, 150),
                   card=(10, 34, 28), cink=(232, 242, 226), a=(222, 170, 70), b=(92, 228, 140), r=(226, 86, 62), c=(92, 124, 104),
                   sea=(8, 26, 32), land=(30, 50, 40), border=(70, 104, 82), coast=(92, 140, 108),
                   ftitle='rakkas', fhead='messiri', fbody='tajawal5', fnum='oswald', trans='iris', enter='scale', grain=7),
@@ -176,6 +186,22 @@ def background(name):
             dr.line((gx, 0, gx, H), fill=(40, 42, 36, 255), width=1)
         for gy in range(0, H, 60):
             dr.line((0, gy, W, gy), fill=(40, 42, 36, 255), width=1)
+    elif name == 'ocean':
+        for k in range(14):
+            y0 = 140 + k * 70
+            pts = [(x, y0 + 10 * math.sin(x / 140 + k)) for x in range(0, W + 40, 40)]
+            dr.line(pts, fill=(20, 70, 92, 255), width=2)
+    elif name == 'paper':
+        a = np.asarray(im).astype(np.int16)
+        rng = np.random.default_rng(9)
+        a[..., :3] += rng.integers(-9, 10, (H, W, 1), dtype=np.int16)
+        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+        dr = ImageDraw.Draw(im)
+        for gx in range(160, W, 400):
+            dr.line((gx, 60, gx, H - 60), fill=(200, 190, 168, 255), width=2)
+        dr.line((60, 46, W - 60, 46), fill=(60, 55, 50, 255), width=4)
+        dr.line((60, 56, W - 60, 56), fill=(60, 55, 50, 255), width=1)
+        dr.line((60, H - 46, W - 60, H - 46), fill=(60, 55, 50, 255), width=1)
     else:
         cx, cy = W // 2, H // 2
         for r in range(160, 1400, 160):
@@ -195,7 +221,7 @@ def _grain(seed, amp):
 def _vign(name):
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     d = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2)
-    k = 0.42 if name == 'night' else 0.32
+    k = {'night': 0.42, 'ocean': 0.38, 'paper': 0.16}.get(name, 0.32)
     v = 1 - k * np.clip(d - 0.45, 0, 1) ** 1.6
     if name == 'hazard':
         v = v * np.where((np.arange(H) % 4) < 1, 0.9, 1.0)[:, None]
@@ -208,6 +234,8 @@ def finish(img, name, t):
     a = a * _vign(name) + _grain(int(t * FPS) % 6, T['grain'])
     if name == 'cold':
         a *= 1 + 0.012 * math.sin(t * 23.0) * math.sin(t * 7.1)
+    elif name == 'ocean':
+        a[..., 2] *= 1.03
     elif name == 'night':
         a[..., 1] *= 1.015
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
@@ -226,6 +254,16 @@ def grade_photo(im, name, w, h, night=False):
     if name == 'cold':
         lo, hi = np.array((22, 30, 46), np.float32), np.array((236, 224, 198), np.float32)
         out = lo + (hi - lo) * g[..., None]
+    elif name == 'ocean':
+        lo, hi = np.array((6, 28, 46), np.float32), np.array((214, 238, 244), np.float32)
+        out = lo + (hi - lo) * (g ** 0.95)[..., None]
+    elif name == 'paper':
+        yy, xx = np.mgrid[0:h, 0:w]
+        dots = (np.sin(xx * 0.9) * np.sin(yy * 0.9) * 0.5 + 0.5).astype(np.float32)
+        gg = np.clip((g - 0.5) * 1.35 + 0.5, 0, 1)
+        v = np.where(gg < 0.25, 0.0, np.where(gg > 0.85, 1.0, (gg > dots * 0.6 + 0.2).astype(np.float32) * 0.35 + gg * 0.65))
+        ink, pap = np.array((30, 28, 26), np.float32), np.array((236, 228, 208), np.float32)
+        out = ink + (pap - ink) * v[..., None]
     elif name == 'hazard':
         rgb = np.asarray(im, np.float32) / 255
         out = (0.35 * rgb + 0.65 * g[..., None]) * np.array((222, 232, 196), np.float32)
@@ -364,6 +402,13 @@ def flag(code, w, h=None):
                 _star(dr, W2 * x, H2 / 2, H2 * 0.09, (0, 122, 61))
             ti = text_img('الله أكبر', 'kufi', int(H2 * 0.085), (0, 122, 61))
             im.alpha_composite(ti, (int(W2 * 0.5 - ti.width / 2), int(H2 * 0.585)))
+    elif code == 'ISR':
+        dr.rectangle((0, H2 * 0.1, W2, H2 * 0.25), fill=(0, 56, 184))
+        dr.rectangle((0, H2 * 0.75, W2, H2 * 0.9), fill=(0, 56, 184))
+        cx, cy, r = W2 / 2, H2 / 2, H2 * 0.17
+        for rot in (-90, 90):
+            pts = [(cx + r * math.cos(math.radians(rot + k * 120)), cy + r * math.sin(math.radians(rot + k * 120))) for k in range(3)]
+            dr.polygon(pts, outline=(0, 56, 184), width=max(2, int(H2 * 0.03)))
     elif code == 'SWE':
         dr.rectangle((0, 0, W2, H2), fill=(0, 106, 167))
         dr.rectangle((W2 * 5 / 16, 0, W2 * 7 / 16, H2), fill=(254, 204, 0))
@@ -375,7 +420,7 @@ def flag(code, w, h=None):
     return out
 
 
-FLAG_CODES = {'USA', 'KOR', 'PRK', 'CHN', 'SUN', 'UN', 'GBR', 'TUR', 'FRA', 'KWT', 'SAU', 'EGY', 'SYR', 'IRQ', 'SWE'}
+FLAG_CODES = {'ISR', 'USA', 'KOR', 'PRK', 'CHN', 'SUN', 'UN', 'GBR', 'TUR', 'FRA', 'KWT', 'SAU', 'EGY', 'SYR', 'IRQ', 'SWE'}
 
 
 # ---------- icons (drawn on a 100-unit grid) ----------
@@ -480,6 +525,19 @@ def icon(name, size, col):
         d.polygon(P((94, 20), (52, 28), (52, 90), (94, 82)), fill=c)
     elif name == 'missile':
         d.polygon(P((50, 2), (60, 18), (60, 74), (72, 92), (72, 98), (28, 98), (28, 92), (40, 74), (40, 18)), fill=c)
+    elif name == 'radio':
+        d.polygon(P((50, 20), (30, 96), (38, 96), (50, 50), (62, 96), (70, 96)), fill=c)
+        E(44, 12, 56, 24, fill=c)
+        for k, r in enumerate((16, 28)):
+            d.arc(((50 - r) * u, (18 - r) * u, (50 + r) * u, (18 + r) * u), 200, 340, fill=c, width=int(5 * u))
+    elif name == 'boat':
+        d.polygon(P((4, 52), (96, 52), (82, 80), (18, 80)), fill=c)
+        Rr(46, 20, 52, 52, 0, fill=c)
+        d.polygon(P((52, 22), (80, 46), (52, 46)), fill=c)
+    elif name == 'barrel':
+        Rr(22, 8, 78, 94, 10, fill=c)
+        for y in (30, 70):
+            d.line(P((22, y), (78, y)), fill=(0, 0, 0, 140), width=int(5 * u))
     elif name == 'flag_down':
         Rr(20, 8, 26, 96, 1, fill=c)
         d.polygon(P((26, 52), (86, 60), (26, 82)), fill=c)

@@ -1,6 +1,6 @@
 import json, re, sys, meta
 cr = json.load(open('img/credits.json'))
-P = {'korea': 'k_', 'chernobyl': 'c_', 'gulf': 'g_'}
+P = {'korea': 'k_', 'chernobyl': 'c_', 'gulf': 'g_', 'titanic': 't_', 'suez': 's_'}
 def credits(prefix):
     out = []
     for k, c in cr.items():
