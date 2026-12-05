@@ -1,0 +1,82 @@
+{
+ "id": "033-short-en",
+ "format": "short",
+ "theme": "green",
+ "lang": "en",
+ "title": "How Atomic Clocks Measure Ultra-Precise Time ⏱️",
+ "description": "Atomic clocks don't rely on gears or pendulums, but on the exact vibrations of cesium atoms. Learn how absolute time precision works in under a minute! Discover the tech powering our modern world.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "atomic clock",
+  "physics",
+  "science",
+  "facts",
+  "technology"
+ ],
+ "thumb": {
+  "text": "HOW ATOMIC CLOCKS|ACTUALLY WORK",
+  "emoji": "⏱️"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "⏱️",
+   "text": "Never loses a single second!",
+   "say": "How do atomic clocks measure time so precisely they won't lose a single second for millions of years?",
+   "image": "atomic clock laboratory"
+  },
+  {
+   "type": "icon",
+   "emoji": "⚛️",
+   "caption": "Cesium Atoms",
+   "say": "The secret lies in cesium atoms, specifically when their electrons jump between two distinct energy levels."
+  },
+  {
+   "type": "stat",
+   "emoji": "〰️",
+   "number": 9192631770,
+   "unit": "cycles per second",
+   "label": "Cesium Radiation Frequency",
+   "say": "This transition happens exactly nine billion, one hundred ninety-two million, six hundred thirty-one thousand, seven hundred seventy times every single second.",
+   "image": "cesium beam atomic clock"
+  },
+  {
+   "type": "steps",
+   "title": "How It Works",
+   "items": [
+    "Vaporize cesium atoms",
+    "Hit with radio waves",
+    "Count precise vibrations"
+   ],
+   "say": "Cesium atoms are vaporized and blasted with radio waves to lock onto that exact frequency and count the ticks perfectly."
+  },
+  {
+   "type": "fact",
+   "emoji": "🛰️",
+   "text": "Powers Global Navigation Systems",
+   "say": "Did you know? The global GPS system relies entirely on atomic clocks ticking inside orbiting satellites.",
+   "image": "nasa gps satellite"
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "⌚",
+    "label": "Standard Watch",
+    "sub": "Drifts over time"
+   },
+   "left": {
+    "emoji": "⚛️",
+    "label": "Atomic Clock",
+    "sub": "Accurate for millions of years"
+   },
+   "say": "Traditional clocks lose accuracy over days, but an atomic clock will stay accurate for millions of years."
+  },
+  {
+   "type": "outro",
+   "text": "Next up: How GPS works!",
+   "say": "Subscribe to How It Works! In the next episode, find out: how does GPS pinpoint your location with incredible accuracy?"
+  }
+ ],
+ "topic": "How an Atomic Clock Works"
+}

@@ -1,0 +1,94 @@
+{
+ "id": "036-short-en",
+ "format": "short",
+ "theme": "cyan",
+ "title": "How Passwords Work and Get Cracked 🔐",
+ "description": "Major websites never actually store your real password! Discover digital hashing in sixty seconds and see how hackers try to crack it. Learn how to stay protected.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "cybersecurity",
+  "passwords",
+  "technology",
+  "encryption",
+  "data protection"
+ ],
+ "thumb": {
+  "text": "PASSWORD SECRETS|HOW HACKERS CRACK",
+  "emoji": "🔐"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🛡️",
+   "text": "Websites Never Know Your Password",
+   "image": "computer server rack glowing",
+   "say": "Think websites store your actual password? Surprise, the website itself has no idea what it is! So how does it verify you?"
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "🔑",
+     "label": "Password"
+    },
+    {
+     "emoji": "⚙️",
+     "label": "Hash Function"
+    },
+    {
+     "emoji": "🧬",
+     "label": "Digital Fingerprint"
+    }
+   ],
+   "say": "When you log in, the system runs your code through a hash algorithm. This creates a unique digital fingerprint that can never be reversed."
+  },
+  {
+   "type": "fact",
+   "emoji": "🧂",
+   "text": "Adding Random Salt Per User",
+   "image": "cybersecurity data encryption code",
+   "say": "For extra protection, the server mixes in random data called salt. That ensures two identical passwords end up with completely different fingerprints."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "❌",
+    "label": "Reverse Decryption",
+    "sub": "Mathematically impossible"
+   },
+   "left": {
+    "emoji": "⚡",
+    "label": "Brute Force Guessing",
+    "sub": "Billions of guesses per second"
+   },
+   "say": "Hackers never reverse the hash because that is impossible. Instead, they test billions of guesses every second until one matches the database!"
+  },
+  {
+   "type": "stat",
+   "emoji": "⏳",
+   "number": 16,
+   "unit": "Characters",
+   "label": "Takes centuries to crack",
+   "image": "supercomputer server data center",
+   "say": "A simple eight-character password falls in minutes. But a sixteen-character mix of words and symbols takes thousands of years to break!"
+  },
+  {
+   "type": "steps",
+   "title": "Digital Safety Rules",
+   "items": [
+    "Use long passphrases",
+    "Enable two-factor login",
+    "Get a password manager"
+   ],
+   "say": "Use long passphrases, trust a password manager, and always turn on two-factor authentication to keep your accounts locked down tight."
+  },
+  {
+   "type": "outro",
+   "text": "Next: How Quantum Computers Think",
+   "say": "Subscribe to How It Works! In the next episode, find out: how will quantum computers reshape our entire future?"
+  }
+ ],
+ "topic": "How passwords work and get cracked",
+ "lang": "en"
+}

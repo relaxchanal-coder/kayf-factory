@@ -1,0 +1,85 @@
+{
+ "id": "041-short-en",
+ "format": "short",
+ "lang": "en",
+ "theme": "blue",
+ "title": "How Do Elevators Never Fall? 🛗",
+ "description": "Ever wondered what stops an elevator from plunging into the abyss? Discover the secrets of counterweights and emergency brakes in under a minute.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "elevator",
+  "technology",
+  "engineering",
+  "science",
+  "physics"
+ ],
+ "thumb": {
+  "text": "Elevator Secret|Why It Won't Fall",
+  "emoji": "🛗"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🛗",
+   "text": "What stops an elevator from falling?",
+   "image": "elevator shaft steel cables",
+   "say": "You are riding in a box hanging in mid air, so why does an elevator never fall even if the power suddenly goes out?"
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "📦",
+    "label": "Elevator Cabin",
+    "sub": "Carries passengers up and down",
+    "image": "modern elevator cabin interior"
+   },
+   "left": {
+    "emoji": "⚖️",
+    "label": "Counterweight",
+    "sub": "Matches cabin and half load",
+    "image": "elevator counterweight shaft"
+   },
+   "say": "The secret is the counterweight, a massive iron block matching the empty cabin plus half its load to make lifting easy and save energy."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "⚡",
+     "label": "Motor spins"
+    },
+    {
+     "emoji": "⚙️",
+     "label": "Sheave moves cables"
+    },
+    {
+     "emoji": "↕️",
+     "label": "Smooth balanced motion"
+    }
+   ],
+   "say": "When the motor spins, a top grooved wheel turns, making the elevator rise while the counterweight drops in tight physical balance."
+  },
+  {
+   "type": "icon",
+   "emoji": "🛑",
+   "caption": "Mechanical emergency brakes",
+   "image": "elevator governor safety brake",
+   "say": "Even if the cables snap, a mechanical safety system clamps steel jaws onto the iron rails instantly without needing electricity."
+  },
+  {
+   "type": "fact",
+   "emoji": "🔗",
+   "badge": "Super strong cables",
+   "text": "One cable can hold the elevator",
+   "image": "heavy duty steel wire rope",
+   "say": "In reality, elevators hang from multiple tough steel cables, and any single rope alone can safely hold the full weight."
+  },
+  {
+   "type": "outro",
+   "text": "Next episode: How do submarines work?",
+   "say": "Subscribe to How It Works, and next time we discover how giant submarines dive and surface in the deep ocean."
+  }
+ ],
+ "topic": "How elevators work"
+}

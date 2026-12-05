@@ -1,0 +1,81 @@
+{
+ "id": "037-short-en",
+ "format": "short",
+ "theme": "orange",
+ "title": "How Car Engines Turn Explosions Into Motion ⚙️",
+ "description": "Thousands of tiny explosions happen under your car hood every minute to drive you forward. Discover how internal combustion engines work in under a minute.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "car engine",
+  "mechanics",
+  "cars",
+  "science and tech",
+  "physics"
+ ],
+ "thumb": {
+  "text": "Thousands of Blasts|How Cars Move?",
+  "emoji": "⚙️"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🚗",
+   "text": "Thousands of blasts inside your car",
+   "image": "car internal combustion engine",
+   "say": "Under your car hood, thousands of tiny explosions happen every minute! How do these flames turn fuel into wheel-spinning motion?"
+  },
+  {
+   "type": "steps",
+   "title": "The Four Stroke Cycle",
+   "items": [
+    "Intake air and fuel",
+    "Compress the mix",
+    "Ignition and blast",
+    "Exhaust gases out"
+   ],
+   "say": "The engine runs on a repeating four-step cycle: pulling in air and fuel, compressing it tightly, igniting it, and finally pushing out exhaust gases."
+  },
+  {
+   "type": "icon",
+   "emoji": "⚡",
+   "caption": "The Spark Plug",
+   "image": "car engine spark plug",
+   "say": "At the top of the cylinder, a spark plug fires a quick electrical burst, igniting the compressed fuel to blast the piston downward at crazy speeds."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "💥",
+     "label": "Fuel explosion"
+    },
+    {
+     "emoji": "⬇️",
+     "label": "Piston drops down"
+    },
+    {
+     "emoji": "🔄",
+     "label": "Wheels spin fast"
+    }
+   ],
+   "say": "The blast turns into straight-line motion, and the crankshaft converts that up-and-down force into rotational power to spin your wheels."
+  },
+  {
+   "type": "stat",
+   "emoji": "⏱️",
+   "number": 2000,
+   "unit": "RPM",
+   "label": "Average engine speed",
+   "image": "car dashboard tachometer",
+   "say": "During normal driving, the engine spins at about two thousand RPM, meaning dozens of explosions happen inside every cylinder in just one second!"
+  },
+  {
+   "type": "outro",
+   "text": "Next episode: How do car brakes work?",
+   "say": "Subscribe to How It Works to uncover machine secrets. Next time: How do car brakes stop two tons of metal with a single touch?"
+  }
+ ],
+ "topic": "How a car engine works",
+ "lang": "en"
+}

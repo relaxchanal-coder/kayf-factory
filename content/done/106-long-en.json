@@ -1,0 +1,197 @@
+{
+ "id": "106-long-en",
+ "format": "long",
+ "theme": "red",
+ "lang": "en",
+ "title": "How Traffic Maps Predict Jams Accurately 🚗",
+ "description": "How does your phone know about a massive traffic jam minutes before you even reach it? Discover how crowdsourcing and artificial intelligence steer traffic around the globe.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "google maps",
+  "technology",
+  "artificial intelligence",
+  "traffic",
+  "science"
+ ],
+ "thumb": {
+  "text": "Red Line Secret|How Traffic Is Calculated",
+  "emoji": "🚦"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🚗",
+   "text": "How Phones Detect Traffic Jams",
+   "image": "traffic jam highway night",
+   "say": "You open your map app and see a deep red line minutes before arriving. How does your phone know there is traffic before your eyes can even see it?"
+  },
+  {
+   "type": "icon",
+   "emoji": "🛰️",
+   "caption": "Smartphone Sensor Data",
+   "image": "gps satellite orbit earth",
+   "say": "The secret is not spy satellites. It is inside your pocket and millions of drivers around you. Your phone constantly transmits anonymous data in real time."
+  },
+  {
+   "type": "steps",
+   "title": "What Your Phone Sends",
+   "items": [
+    "Live GPS location",
+    "Current movement speed",
+    "Precise travel heading"
+   ],
+   "say": "Every second, your device broadcasts three key signals: your exact coordinates via satellite, your current speed, and the precise direction you are traveling."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "📹",
+    "label": "Legacy Systems",
+    "sub": "Road sensors and cameras"
+   },
+   "left": {
+    "emoji": "📱",
+    "label": "Modern Systems",
+    "sub": "Crowdsourced mobile data"
+   },
+   "say": "Cities used to rely on embedded pavement sensors and roadside cameras. Today, drivers themselves form the largest living sensor network on Earth."
+  },
+  {
+   "type": "stat",
+   "emoji": "🔒",
+   "number": "100%",
+   "unit": "Fully Encrypted",
+   "label": "Encrypted and Anonymous Data",
+   "image": "car headlights long exposure",
+   "say": "This data is gathered without ever exposing who you are. Speeds from thousands of anonymous vehicles merge to paint a complete picture of the road."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "📱",
+     "label": "Phones Slow Down"
+    },
+    {
+     "emoji": "🖥️",
+     "label": "Algorithm Analyzes"
+    },
+    {
+     "emoji": "🔴",
+     "label": "Red Line Appears"
+    }
+   ],
+   "say": "When dozens of phones suddenly slow to a crawl on a highway, the algorithm spots a bottleneck. The route instantly lights up red."
+  },
+  {
+   "type": "icon",
+   "emoji": "🚶",
+   "caption": "Internal Motion Sensors",
+   "image": "smartphone accelerometer sensor chip",
+   "say": "How does the app tell a stuck driver from someone walking on the sidewalk? Built-in accelerometers and gyroscopes detect your exact movement patterns."
+  },
+  {
+   "type": "fact",
+   "emoji": "🧠",
+   "text": "Mixing History with Real Time",
+   "image": "server room supercomputer datacenter",
+   "say": "Live data alone is not enough. Tech giants maintain massive historical databases tracking traffic patterns for every minute of every day for years."
+  },
+  {
+   "type": "steps",
+   "title": "Traffic Prediction Factors",
+   "items": [
+    "Historical traffic patterns",
+    "Weather and holidays",
+    "Reported road incidents"
+   ],
+   "say": "The system analyzes routine travel habits. If Sunday morning always jams at eight, the app predicts congestion before cars even pull out of driveways."
+  },
+  {
+   "type": "icon",
+   "emoji": "🤖",
+   "caption": "Predictive Machine Learning",
+   "image": "neural network artificial intelligence",
+   "say": "Cutting edge navigation platforms use deep neural networks. They forecast what your commute will look like thirty minutes from now, not just right this second."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "🚗",
+    "label": "Fastest Route",
+    "sub": "Routing a single car"
+   },
+   "left": {
+    "emoji": "🌐",
+    "label": "Network Balance",
+    "sub": "Distributing all traffic"
+   },
+   "say": "If the app sends everyone down the same quiet side street, it clogs instantly. Instead, smart algorithms intelligently balance traffic across multiple routes."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "⚠️",
+     "label": "User Incident Report"
+    },
+    {
+     "emoji": "🛰️",
+     "label": "Instant Verification"
+    },
+    {
+     "emoji": "🔄",
+     "label": "Dynamic Rerouting"
+    }
+   ],
+   "say": "Driver reports of accidents, potholes, and road closures update the map in seconds. The system immediately calculates fresh detours for everyone behind them."
+  },
+  {
+   "type": "fact",
+   "emoji": "🏙️",
+   "text": "City Infrastructure Integration",
+   "badge": "Public Partnerships",
+   "image": "traffic operations control room",
+   "say": "Navigation apps also plug directly into city traffic departments. They receive advance notice on construction schedules, lane closures, and major stadium events."
+  },
+  {
+   "type": "stat",
+   "emoji": "⏱️",
+   "number": "97%",
+   "unit": "Accuracy Rate",
+   "label": "Estimated Travel Time Match",
+   "say": "Thanks to this massive data pipeline, estimated arrival times stay accurate more than ninety-seven percent of the time on daily urban trips."
+  },
+  {
+   "type": "fact",
+   "emoji": "🛒",
+   "text": "The Famous Red Wagon Hack",
+   "badge": "Real Experiment",
+   "image": "empty city street asphalt",
+   "say": "In one famous stunt, an artist loaded ninety-nine phones into a red wagon and pulled it down an empty street, turning the map completely red."
+  },
+  {
+   "type": "steps",
+   "title": "How It All Works",
+   "items": [
+    "Live speed broadcasts",
+    "Massive historical archives",
+    "Predictive AI models"
+   ],
+   "say": "Three key ingredients work together: real-time speed data from millions, decades of traffic history, and predictive artificial intelligence guiding your way."
+  },
+  {
+   "type": "icon",
+   "emoji": "💡",
+   "caption": "You Are The Network",
+   "say": "Remember, you are never just checking the map. You are an active sensor helping guide every single driver behind you on the road."
+  },
+  {
+   "type": "outro",
+   "text": "Next: How GPS Truly Works",
+   "say": "Subscribe to How It Works and ring that bell! In our next episode: how do orbiting navigation satellites pinpoint your position down to the centimeter?"
+  }
+ ],
+ "topic": "How Traffic Maps Calculate Congestion"
+}

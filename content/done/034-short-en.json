@@ -1,0 +1,90 @@
+{
+ "id": "034-short-en",
+ "lang": "en",
+ "format": "short",
+ "theme": "blue",
+ "title": "How Does ChatGPT Actually Think? 🤖",
+ "description": "How does ChatGPT understand human language and respond with such precision? Discover the science behind text prediction in under a minute. Subscribe for more quick explainers!",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "artificial intelligence",
+  "chatgpt",
+  "technology",
+  "programming",
+  "science"
+ ],
+ "thumb": {
+  "text": "HOW DOES|CHATGPT THINK?",
+  "emoji": "🤖"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "💬",
+   "text": "How does it write like us?",
+   "say": "How can an AI chatbot write detailed, human-like answers in just seconds?",
+   "image": "computer screen server room"
+  },
+  {
+   "type": "icon",
+   "emoji": "🔢",
+   "text": "Turning words into numbers",
+   "say": "First, the system converts every single word you enter into numbers and math equations.",
+   "image": null
+  },
+  {
+   "type": "steps",
+   "title": "Generating an Answer",
+   "items": [
+    "Analyze full context",
+    "Predict next likely word",
+    "Assemble final response"
+   ],
+   "say": "It analyzes the full context, then uses probability to predict the most fitting next word.",
+   "image": null
+  },
+  {
+   "type": "stat",
+   "emoji": "📈",
+   "number": "Millions",
+   "unit": "web pages",
+   "label": "Training data volume",
+   "say": "This model developed massive language skills by training across billions of diverse texts.",
+   "image": "massive server data center"
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "🧠",
+     "label": "Pre-training"
+    },
+    {
+     "emoji": "👤",
+     "label": "Human tuning"
+    },
+    {
+     "emoji": "✨",
+     "label": "Accurate reply"
+    }
+   ],
+   "say": "After raw training, continuous human guidance fine-tunes the responses to make them helpful and safe.",
+   "image": null
+  },
+  {
+   "type": "fact",
+   "emoji": "💡",
+   "text": "It predicts words, not thoughts",
+   "say": "Remember, it has no conscious mind. It simply predicts words using advanced statistics.",
+   "image": null
+  },
+  {
+   "type": "outro",
+   "text": "Next up: How Jet Engines Work",
+   "say": "Subscribe to How It Works! In our next episode: how does a jet engine launch a plane into the sky?",
+   "image": null
+  }
+ ],
+ "topic": "How ChatGPT Works"
+}

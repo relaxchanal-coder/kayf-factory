@@ -1,0 +1,74 @@
+{
+ "id": "044-short-en",
+ "format": "short",
+ "theme": "blue",
+ "lang": "en",
+ "title": "How Does a 3D Printer Build Real Objects? 🖨️",
+ "description": "3D printers turn digital files into solid physical objects by stacking ultra-thin layers with pinpoint precision. Discover the mind-blowing mechanics behind this tech in under a minute. Subscribe for more bite-sized breakdowns!",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "3d printer",
+  "technology",
+  "science",
+  "engineering",
+  "inventions"
+ ],
+ "thumb": {
+  "text": "PRINT REAL OBJECTS|FROM THIN AIR?",
+  "emoji": "🖨️"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🧊",
+   "text": "Real objects from digital files",
+   "image": "3d printer printing plastic object",
+   "say": "How can a desktop machine turn a computer sketch into a real, touchable object? The secret is a genius layering trick!"
+  },
+  {
+   "type": "steps",
+   "title": "Printing Prep Steps",
+   "items": [
+    "Create digital 3D model",
+    "Slice model into thin layers",
+    "Send coordinates to motors"
+   ],
+   "say": "It all starts with a three-D model. Slicing software cuts it into hundreds of razor-thin horizontal layers, mapping out exact paths for the printer."
+  },
+  {
+   "type": "icon",
+   "emoji": "🔥",
+   "caption": "Thermal Extrusion Nozzle",
+   "image": "3d printer extruder nozzle closeup",
+   "say": "The printer feeds plastic filament into a hot nozzle, melts it at over two hundred degrees Celsius, and lays down beads of plastic with millimeter accuracy."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "🪵",
+    "label": "Traditional Craft",
+    "sub": "Carving away wasted material"
+   },
+   "left": {
+    "emoji": "✨",
+    "label": "Additive Tech",
+    "sub": "Depositing only needed material"
+   },
+   "say": "Unlike traditional sculpting that carves out shapes and wastes material, 3D printing is additive, dropping material only where needed."
+  },
+  {
+   "type": "fact",
+   "emoji": "🚀",
+   "text": "Medicine and Space Tech",
+   "image": "metal 3d printed rocket engine part",
+   "say": "We are way past simple plastic toys. Today, engineers print metal rocket parts, full concrete houses, and even custom bone implants!"
+  },
+  {
+   "type": "outro",
+   "text": "Next: How Space Telescopes Work",
+   "say": "Subscribe to How It Works! What would you 3D print first? Tell us below, and stay tuned to see how space telescopes see the cosmos!"
+  }
+ ],
+ "topic": "How 3D Printers Work"
+}

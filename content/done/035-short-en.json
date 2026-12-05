@@ -1,0 +1,84 @@
+{
+ "id": "035-short-en",
+ "lang": "en",
+ "format": "short",
+ "theme": "blue",
+ "title": "How Encryption Protects Your Data 🔐",
+ "description": "Billions of private messages and bank transfers zip across the internet daily without anyone snooping. Discover how modern encryption algorithms keep your data safe in under a minute.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "encryption",
+  "cybersecurity",
+  "tech",
+  "computers",
+  "internet"
+ ],
+ "thumb": {
+  "text": "HOW IT WORKS|DIGITAL ENCRYPTION",
+  "emoji": "🔐"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🔐",
+   "text": "How your online messages stay safe",
+   "image": "fiber optic cables data",
+   "say": "Billions of messages travel the open internet every day, yet nobody can read them except you and the recipient. How does that happen?"
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "✉️",
+     "label": "Plain text"
+    },
+    {
+     "emoji": "⚙️",
+     "label": "Math formula"
+    },
+    {
+     "emoji": "🧩",
+     "label": "Encrypted code"
+    }
+   ],
+   "say": "Encryption scrambles your readable words into random digital chaos using complex mathematical formulas that only a special key can solve."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "🔓",
+    "label": "Public key",
+    "sub": "Locks the message"
+   },
+   "left": {
+    "emoji": "🔑",
+    "label": "Private key",
+    "sub": "Unlocks and reads it"
+   },
+   "say": "In modern encryption, everyone gets a public lock to seal messages meant for you, but only you hold the private key to unlock them."
+  },
+  {
+   "type": "stat",
+   "emoji": "🛡️",
+   "number": 256,
+   "unit": "bit",
+   "label": "Global advanced encryption standard",
+   "image": "supercomputer server room racks",
+   "say": "The global standard uses two hundred fifty-six bits. Guessing its combinations would take Earth's fastest supercomputers billions of years."
+  },
+  {
+   "type": "fact",
+   "emoji": "💻",
+   "text": "Quantum computing threatens modern encryption",
+   "image": "quantum computer processor cryostat",
+   "say": "Yet with quantum computers capable of cracking these codes in seconds, scientists are now racing to build unhackable quantum encryption."
+  },
+  {
+   "type": "outro",
+   "text": "Next: How does AI think?",
+   "say": "Subscribe to How It Works to uncover the digital world, and next up: how does artificial intelligence really think?"
+  }
+ ],
+ "topic": "how encryption works"
+}

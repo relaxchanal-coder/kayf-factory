@@ -1,0 +1,93 @@
+{
+ "id": "039-short-en",
+ "format": "short",
+ "theme": "blue",
+ "lang": "en",
+ "title": "How ABS Brakes Save You From Skidding 🛑",
+ "description": "You slam on the brakes, but your car steers smoothly without skidding! Discover how Anti-lock Braking Systems work in seconds. Learn the smart tech keeping you safe on slick roads.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "cars",
+  "technology",
+  "abs brakes",
+  "mechanics",
+  "science"
+ ],
+ "thumb": {
+  "text": "ABS Brake Secret|How It Stops Skids",
+  "emoji": "🛑"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🚗",
+   "text": "Why Doesn't Your Car Skid?",
+   "image": "car emergency braking wet asphalt",
+   "say": "When you slam the brakes on a wet road, why doesn't your car spin out of control? The secret is your anti-lock braking system!"
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "❌",
+    "label": "Without ABS",
+    "sub": "Wheels lock and steering fails",
+    "image": "car skidding wet road"
+   },
+   "left": {
+    "emoji": "✅",
+    "label": "With ABS",
+    "sub": "Wheels roll and you steer",
+    "image": "car ABS braking test"
+   },
+   "say": "Without ABS, your wheels lock up and skid, killing your ability to steer. With ABS, your tires keep rolling and gripping the pavement."
+  },
+  {
+   "type": "icon",
+   "emoji": "🛞",
+   "caption": "Wheel Speed Sensors",
+   "image": "car brake disc sensor",
+   "say": "Smart sensors constantly track how fast each wheel spins, beaming data to the main computer thousands of times every minute."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "🛞",
+     "label": "Wheel lock detected"
+    },
+    {
+     "emoji": "🧠",
+     "label": "Instant computer alert"
+    },
+    {
+     "emoji": "⚙️",
+     "label": "Brake pressure released"
+    }
+   ],
+   "say": "The moment a wheel starts to lock, the computer commands hydraulic valves to rapidly release and reapply brake fluid pressure."
+  },
+  {
+   "type": "stat",
+   "emoji": "⚡",
+   "number": 15,
+   "unit": "times per second",
+   "label": "Braking pulse rate",
+   "image": "hydraulic brake caliper disc",
+   "say": "This pulsing happens up to fifteen times every single second, which is that rapid vibration you feel right under your foot!"
+  },
+  {
+   "type": "fact",
+   "emoji": "🎯",
+   "text": "Steering Control Is The Goal",
+   "badge": "Scientific Fact",
+   "say": "The real superpower isn't always stopping faster. It is keeping full steering control so you can dodge hazards in an emergency."
+  },
+  {
+   "type": "outro",
+   "text": "Next Episode: Airbag Systems",
+   "say": "Subscribe to How It Works to uncover how the world runs! Next up: how do airbags inflate in milliseconds to save your life?"
+  }
+ ],
+ "topic": "How ABS Brakes Work"
+}

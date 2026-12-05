@@ -1,0 +1,180 @@
+{
+ "id": "105-long-en",
+ "format": "long",
+ "theme": "green",
+ "lang": "en",
+ "title": "How Do Crypto and Blockchain Work? 🪙",
+ "description": "Discover how cryptocurrencies and blockchain technology are transforming global finance. Learn how transactions stay secure without middlemen or central banks.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "cryptocurrency",
+  "blockchain",
+  "technology",
+  "finance",
+  "crypto"
+ ],
+ "thumb": {
+  "text": "HOW IT WORKS|CRYPTO & BLOCKCHAIN",
+  "emoji": "🪙"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "💸",
+   "text": "Money without paper or banks",
+   "say": "Imagine sending cash anywhere on Earth in mere seconds, with zero banks involved. How does this actually happen?",
+   "image": "digital currency global network"
+  },
+  {
+   "type": "icon",
+   "emoji": "🪙",
+   "caption": "Cryptocurrency",
+   "say": "Cryptocurrency is entirely virtual money. There are no paper bills or physical coins, and it lives only online.",
+   "image": "physical bitcoin gold coin"
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "💻",
+     "label": "Send Request"
+    },
+    {
+     "emoji": "🔒",
+     "label": "Encrypt Transaction"
+    },
+    {
+     "emoji": "🌐",
+     "label": "Network Verification"
+    }
+   ],
+   "say": "When you send crypto, your request turns into an encrypted transaction sent to a massive global computer network for verification."
+  },
+  {
+   "type": "fact",
+   "emoji": "🔗",
+   "text": "Blockchain is a digital ledger",
+   "say": "The magic behind this technology is the blockchain. It is a decentralized digital ledger distributed across thousands of computers.",
+   "image": "blockchain digital blocks connected"
+  },
+  {
+   "type": "steps",
+   "title": "Journey of a Block",
+   "items": [
+    "Group new transactions into blocks",
+    "Verify block with complex algorithms",
+    "Chain verified block cryptographically"
+   ],
+   "say": "The process follows precise steps. Transactions get grouped into a block, verified by complex algorithms, and chained to the previous block."
+  },
+  {
+   "type": "icon",
+   "emoji": "🧱",
+   "caption": "Chain of Blocks",
+   "say": "That is why it is called blockchain. Every single block links securely to the one before it in an unbroken chain."
+  },
+  {
+   "type": "stat",
+   "emoji": "🛡️",
+   "number": "Impossible",
+   "unit": "to modify",
+   "label": "Absolute data security",
+   "say": "Once data enters the blockchain, modifying or deleting it becomes nearly impossible. You would have to hack most computers on the network all at once.",
+   "image": "cyber security digital shield"
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "🏦",
+    "label": "Traditional Banking",
+    "sub": "Centralized middleman"
+   },
+   "left": {
+    "emoji": "🔗",
+    "label": "Blockchain Network",
+    "sub": "Decentralized and direct"
+   },
+   "say": "Traditional finance relies on central banks to manage your money. Blockchain removes the middleman completely with a decentralized network.",
+   "image": "modern bank building exterior"
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "⛏️",
+     "label": "Digital Mining"
+    },
+    {
+     "emoji": "💻",
+     "label": "Solve Math Puzzles"
+    },
+    {
+     "emoji": "🪙",
+     "label": "Issue New Coins"
+    }
+   ],
+   "say": "To secure the network and mint new coins, a process called mining uses computers to solve ultra-hard math puzzles."
+  },
+  {
+   "type": "fact",
+   "emoji": "🌍",
+   "text": "Complete transparency for every transaction",
+   "say": "Every single transaction gets recorded publicly on the ledger for full transparency, while keeping user identities private through encrypted addresses.",
+   "image": "blockchain digital blocks connected"
+  },
+  {
+   "type": "icon",
+   "emoji": "📜",
+   "caption": "Smart Contracts",
+   "say": "Blockchain goes way beyond currency. Smart contracts are automated programs that self-execute the second both parties meet agreed conditions."
+  },
+  {
+   "type": "steps",
+   "title": "Future Applications",
+   "items": [
+    "Verifying legal contracts",
+    "Tracking supply chains",
+    "Instant cross-border payments"
+   ],
+   "say": "This technology is expanding fast, from verifying legal agreements and tracking global supply chains to slashing fees on international transfers."
+  },
+  {
+   "type": "stat",
+   "emoji": "⚡",
+   "number": "Minutes",
+   "unit": "or less",
+   "label": "Fast global transfers",
+   "say": "While traditional bank transfers can take days, blockchain settles transactions in just a few minutes, no matter where you are.",
+   "image": "fast digital data transfer"
+  },
+  {
+   "type": "fact",
+   "emoji": "⚠️",
+   "text": "Secure tech but volatile markets",
+   "say": "Even though the underlying tech is rock-solid, investing requires caution because crypto markets can experience extreme price swings.",
+   "image": "cyber security digital shield"
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "📜",
+    "label": "Standard Database",
+    "sub": "Editable and erasable"
+   },
+   "left": {
+    "emoji": "🔗",
+    "label": "Blockchain Ledger",
+    "sub": "Permanent immutable record"
+   },
+   "say": "The key difference is simple. Normal databases can be edited by an admin, but blockchain is a permanent record nobody can tamper with.",
+   "image": "modern bank building exterior"
+  },
+  {
+   "type": "outro",
+   "text": "Next: How Does AI Work?",
+   "say": "Subscribe to How It Works right now, and join us next time to find out how artificial intelligence actually thinks and learns!"
+  }
+ ],
+ "topic": "How Crypto and Blockchain Work"
+}

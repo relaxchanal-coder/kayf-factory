@@ -1,0 +1,89 @@
+{
+ "id": "031-short-en",
+ "lang": "en",
+ "format": "short",
+ "theme": "orange",
+ "title": "How James Webb Sees the Oldest Stars! 🔭",
+ "description": "How does the James Webb Space Telescope peer into the dawn of time using infrared vision? Discover the mind-blowing engineering behind this deep-space observer. Find out how it works!",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "james webb telescope",
+  "space science",
+  "astronomy",
+  "nasa",
+  "deep space"
+ ],
+ "thumb": {
+  "text": "HOW WEBB|SEES IT",
+  "emoji": "🔭"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "✨",
+   "text": "Peering into the Deep Past",
+   "say": "How does the James Webb Telescope see the oldest stars in the universe, born over thirteen billion years ago?",
+   "image": "nasa james webb deep field"
+  },
+  {
+   "type": "icon",
+   "emoji": "🔍",
+   "text": "Giant Gold-Coated Mirrors",
+   "say": "It relies on a massive primary mirror composed of eighteen hexagonal segments coated in pure gold."
+  },
+  {
+   "type": "stat",
+   "emoji": "🌡️",
+   "number": -233,
+   "unit": "degrees Celsius",
+   "label": "Sunshield Temperature",
+   "say": "To achieve extreme precision, a five-layer sunshield drops its operating temperature to minus two hundred thirty-three degrees Celsius."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "🌌",
+     "label": "Ancient Light"
+    },
+    {
+     "emoji": "🔴",
+     "label": "Infrared Shift"
+    },
+    {
+     "emoji": "📸",
+     "label": "Sharp Image"
+    }
+   ],
+   "say": "As light travels across deep space, it stretches into infrared waves that Webb's ultra-sensitive detectors capture with crisp detail.",
+   "image": "nasa infrared galaxy"
+  },
+  {
+   "type": "fact",
+   "emoji": "🛡️",
+   "text": "Blocks Blistering Sun and Heat",
+   "say": "Did you know? Webb's sunshield is roughly the size of a tennis court, completely insulating its optics from solar and terrestrial heat."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "👁️",
+    "label": "Visible Light",
+    "sub": "Blocked by cosmic dust"
+   },
+   "left": {
+    "emoji": "✨",
+    "label": "Infrared Light",
+    "sub": "Pierces dust clouds"
+   },
+   "say": "Unlike Hubble, which relies on visible light, Webb uses infrared vision to cut straight through thick clouds of cosmic dust."
+  },
+  {
+   "type": "outro",
+   "text": "Next: How Black Holes Work",
+   "say": "Subscribe to How It Works! In the next episode: How do supermassive black holes devour everything in space?"
+  }
+ ],
+ "topic": "How the James Webb Space Telescope Works"
+}

@@ -1,0 +1,94 @@
+{
+ "id": "038-short-en",
+ "lang": "en",
+ "format": "short",
+ "theme": "purple",
+ "topic": "How Electric Cars Work",
+ "title": "How Electric Cars Accelerate in Total Silence! ⚡",
+ "description": "Rocketing forward without a single drop of gas or engine roar! Discover the brilliant engineering powering electric vehicles and how they recharge while braking.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "electric cars",
+  "technology",
+  "science",
+  "engineering",
+  "renewable energy"
+ ],
+ "thumb": {
+  "text": "INSTANT SPEED|ZERO GASOLINE",
+  "emoji": "⚡"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "⚡",
+   "text": "Insane power in total silence!",
+   "image": "electric car skateboard chassis battery",
+   "say": "A car that launches like a rocket without a single drop of fuel, in total silence! So how does this machine actually work?"
+  },
+  {
+   "type": "icon",
+   "emoji": "🔋",
+   "caption": "Lithium battery pack",
+   "image": "electric vehicle battery pack cells",
+   "say": "Packed into the floor sits a massive lithium battery pack, storing raw energy as direct current electricity."
+  },
+  {
+   "type": "steps",
+   "title": "Power delivery path",
+   "items": [
+    "Inverter converts to AC",
+    "Generates spinning magnetic field",
+    "Instant torque spins wheels"
+   ],
+   "say": "An inverter converts that direct current into alternating current, creating a spinning magnetic field that drives the motor with instant torque."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "⛽",
+    "label": "Gas Engine",
+    "sub": "Hundreds of moving parts"
+   },
+   "left": {
+    "emoji": "⚡",
+    "label": "Electric Motor",
+    "sub": "One main moving part"
+   },
+   "say": "While gas engines rely on hundreds of complex moving parts, an electric motor uses just one central spinning rotor!"
+  },
+  {
+   "type": "stat",
+   "emoji": "🎯",
+   "number": "85%",
+   "unit": "Energy conversion efficiency",
+   "label": "Directly turned into motion",
+   "image": "electric motor copper stator rotor",
+   "say": "Electric motors convert over eighty-five percent of energy directly into motion, compared to barely twenty percent in gas engines."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "🛑",
+     "label": "Lifting off the accelerator"
+    },
+    {
+     "emoji": "🔄",
+     "label": "Motor turns into generator"
+    },
+    {
+     "emoji": "🔋",
+     "label": "Battery recharges automatically"
+    }
+   ],
+   "say": "Whenever you lift your foot, the motor reverses into a generator, capturing kinetic energy and recharging the battery automatically."
+  },
+  {
+   "type": "outro",
+   "text": "Next up: How airplanes fly!",
+   "say": "Subscribe to How It Works to uncover the secrets of modern tech. Next time, find out: how do giant airplanes actually fly?"
+  }
+ ]
+}

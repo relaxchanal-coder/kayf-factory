@@ -1,0 +1,85 @@
+{
+ "id": "040-short-en",
+ "format": "short",
+ "theme": "red",
+ "title": "How Car Airbags Save You In A Blink! 💥",
+ "description": "Car airbags do not use regular air. They explode chemically in milliseconds to save your life! Discover the science in forty seconds.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "cars",
+  "technology",
+  "physics",
+  "science",
+  "safety"
+ ],
+ "thumb": {
+  "text": "Airbag Secret|Revealed",
+  "emoji": "💥"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🚗",
+   "text": "Faster Than A Blink",
+   "say": "How does a car airbag inflate in a fraction of a second to save your life? The secret is not ordinary air!",
+   "image": "car airbag crash test"
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "💥",
+     "label": "Sensor detects sudden crash"
+    },
+    {
+     "emoji": "⚡",
+     "label": "Instant electrical spark"
+    },
+    {
+     "emoji": "💨",
+     "label": "Massive nitrogen gas burst"
+    }
+   ],
+   "say": "Upon impact, sensors detect sudden deceleration and trigger a spark that ignites chemicals to fill the bag with nitrogen gas instantly."
+  },
+  {
+   "type": "stat",
+   "emoji": "⏱️",
+   "number": 30,
+   "unit": "milliseconds",
+   "label": "Full inflation time",
+   "say": "The airbag inflates in just thirty milliseconds, which is three times faster than a human blink!",
+   "image": "airbag deployment lab"
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "💨",
+    "label": "Compressed air",
+    "sub": "Too slow to react"
+   },
+   "left": {
+    "emoji": "💥",
+    "label": "Chemical reaction",
+    "sub": "Ultra fast gas explosion"
+   },
+   "say": "Many think it holds stored air. The reality is a controlled chemical explosion to generate gas at super speed."
+  },
+  {
+   "type": "fact",
+   "emoji": "🛡️",
+   "badge": "Smart Design",
+   "text": "Deflates instantly upon impact",
+   "say": "Airbags have tiny vent holes that release gas instantly on impact to cushion you and prevent severe head bounce.",
+   "image": "deployed car steering wheel airbag"
+  },
+  {
+   "type": "outro",
+   "text": "Next: How do touchscreens work?",
+   "say": "Subscribe to How It Works, and next time we reveal: how does your phone screen feel your touch?"
+  }
+ ],
+ "topic": "How car airbags work",
+ "lang": "en"
+}

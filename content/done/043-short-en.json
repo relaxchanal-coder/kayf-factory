@@ -1,0 +1,89 @@
+{
+ "id": "043-short-en",
+ "lang": "en",
+ "format": "short",
+ "theme": "orange",
+ "title": "How Do Maglev Trains Fly Without Wheels? 🚅",
+ "description": "A train that travels at airplane speeds without touching the rails or using wheels! Discover the incredible physics behind maglev technology in under a minute.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "maglev train",
+  "physics",
+  "trains",
+  "technology",
+  "science"
+ ],
+ "thumb": {
+  "text": "FLYING TRAIN|NO WHEELS?",
+  "emoji": "🚅"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🚅",
+   "text": "A train flying without wheels",
+   "image": "shanghai maglev train track",
+   "say": "A train moving at airplane speeds, never touching the ground, with zero wheels! How does this steel giant actually fly through the air?"
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "🧲",
+     "label": "Matching magnetic poles"
+    },
+    {
+     "emoji": "⬆️",
+     "label": "Repulsive magnetic force"
+    },
+    {
+     "emoji": "🚅",
+     "label": "Hovering above the track"
+    }
+   ],
+   "say": "The secret is simple physics: like magnetic poles repel each other. Powerful electromagnets push the train upward, making it levitate inches above the guideway."
+  },
+  {
+   "type": "stat",
+   "emoji": "⚡",
+   "number": 603,
+   "unit": "km/h",
+   "label": "World train speed record",
+   "image": "japan maglev L0 series",
+   "say": "With zero friction against the rails, Japan's maglev shattered the world speed record, hitting an incredible six hundred and three kilometers per hour!"
+  },
+  {
+   "type": "steps",
+   "title": "How does it move forward?",
+   "items": [
+    "Shifting track magnetic poles",
+    "Pulling the train forward",
+    "Pushing hard from behind"
+   ],
+   "say": "To propel forward, smart computers flip track electromagnets at lightning speed. The magnet ahead pulls the train, while the magnet behind pushes it forward."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "🚂",
+    "label": "Traditional Train",
+    "sub": "Mechanical friction and loud noise",
+    "image": "traditional train steel rails"
+   },
+   "left": {
+    "emoji": "🚅",
+    "label": "Maglev Train",
+    "sub": "Zero friction and whisper quiet",
+    "image": "modern maglev train high speed"
+   },
+   "say": "Unlike conventional trains slowed down by screeching friction, maglevs glide silently through the air like an ultra-fast cushion of magnets."
+  },
+  {
+   "type": "outro",
+   "text": "Next up: How Jet Engines Work",
+   "say": "Subscribe to How It Works for more tech breakdowns! In our next episode, find out: how does an airplane jet engine actually work?"
+  }
+ ],
+ "topic": "How Maglev Trains Work"
+}

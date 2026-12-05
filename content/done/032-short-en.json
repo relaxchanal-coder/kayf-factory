@@ -1,0 +1,89 @@
+{
+ "id": "032-short-en",
+ "format": "short",
+ "theme": "purple",
+ "title": "How Do Black Holes Swallow Everything? 🕳️",
+ "description": "Nothing can escape a black hole, not even light! Discover the secrets of these dangerous space monsters in under a minute.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "black hole",
+  "space",
+  "science",
+  "physics",
+  "outer space"
+ ],
+ "thumb": {
+  "text": "What Is A|Black Hole?",
+  "emoji": "🕳️"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🌌",
+   "text": "Not even light escapes!",
+   "say": "Not even light can escape a black hole. So what is this cosmic monster that swallows everything in its path?",
+   "image": "nasa black hole accretion disk"
+  },
+  {
+   "type": "icon",
+   "emoji": "⭐",
+   "text": "Death of massive stars",
+   "say": "It all starts when a giant star runs out of fuel and collapses under its own massive weight."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "⭐",
+     "label": "Star collapse"
+    },
+    {
+     "emoji": "📉",
+     "label": "Shrinking size"
+    },
+    {
+     "emoji": "🕳️",
+     "label": "Infinite gravity"
+    }
+   ],
+   "say": "The star shrinks down smaller than a grain of sand, but its huge mass stays exactly the same."
+  },
+  {
+   "type": "stat",
+   "emoji": "⚡",
+   "number": "Way bigger",
+   "unit": "than Earth",
+   "label": "Absolute gravity",
+   "say": "This collapse creates terrifying gravity that pulls in anything getting close to the event horizon.",
+   "image": "nasa space nebula galaxy"
+  },
+  {
+   "type": "fact",
+   "emoji": "⏱️",
+   "text": "Time slows down near it",
+   "say": "Did you know? The closer you get to a black hole, the slower time moves because of intense gravity."
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "🧹",
+    "label": "Cosmic vacuum",
+    "sub": "Myth of swallowing the universe"
+   },
+   "left": {
+    "emoji": "🪐",
+    "label": "Careful pull",
+    "sub": "Pulls only what gets close"
+   },
+   "say": "People often think it acts like a space vacuum. In reality, it only pulls in what gets too close to its edge."
+  },
+  {
+   "type": "outro",
+   "text": "Next: How does time travel work?",
+   "say": "Subscribe to How It Works, and next time we discover: is time travel actually possible?"
+  }
+ ],
+ "topic": "How a black hole works",
+ "lang": "en"
+}

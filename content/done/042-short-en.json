@@ -1,0 +1,84 @@
+{
+ "id": "042-short-en",
+ "lang": "en",
+ "format": "short",
+ "theme": "cyan",
+ "title": "How Smart Traffic Lights Read Traffic 🚦",
+ "description": "Ever wondered how traffic lights know you're waiting and switch to green? Discover the secret behind induction loops and smart sensors running modern streets. Traffic management has never been this smart.",
+ "tags": [
+  "how it works",
+  "كيف يعمل",
+  "technology",
+  "traffic lights",
+  "smart cities",
+  "engineering",
+  "science"
+ ],
+ "thumb": {
+  "text": "HOW SIGNALS|SEE YOUR CAR",
+  "emoji": "🚦"
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "emoji": "🚦",
+   "text": "Are traffic lights watching you?",
+   "image": "modern traffic light road intersection",
+   "say": "Ever sat at a red light while the other lane is completely empty? Smart traffic lights were built to kill that useless wait forever!"
+  },
+  {
+   "type": "compare",
+   "right": {
+    "emoji": "⏱️",
+    "label": "Old-school lights",
+    "sub": "Dumb fixed timer",
+    "image": "vintage traffic light signal"
+   },
+   "left": {
+    "emoji": "🧠",
+    "label": "Smart signals",
+    "sub": "Real-time traffic response"
+   },
+   "say": "Old traffic signals run on dumb fixed timers that ignore real traffic. But smart lights measure traffic flow and adapt in fractions of a second."
+  },
+  {
+   "type": "icon",
+   "emoji": "🧲",
+   "caption": "Induction loops under asphalt",
+   "image": "inductive loop traffic sensor road",
+   "say": "The magic hides right under your tires! Coils of copper wire buried in asphalt create a magnetic field that detects metal whenever your car rolls over."
+  },
+  {
+   "type": "flow",
+   "items": [
+    {
+     "emoji": "🚗",
+     "label": "Metal car rolls over"
+    },
+    {
+     "emoji": "⚡",
+     "label": "Magnetic field changes"
+    },
+    {
+     "emoji": "🟢",
+     "label": "Green light extends"
+    }
+   ],
+   "say": "When your car approaches, it disrupts the magnetic field. The sensor immediately alerts the controller to extend green time and clear the jam."
+  },
+  {
+   "type": "fact",
+   "emoji": "🚑",
+   "text": "Top priority for emergency vehicles",
+   "badge": "Instant priority",
+   "image": "ambulance emergency traffic light",
+   "say": "These systems can detect radio signals or strobes from ambulances and fire trucks, giving them an instant green wave to save lives."
+  },
+  {
+   "type": "outro",
+   "text": "Next up: How GPS works",
+   "say": "Subscribe to How It Works to decode the world around you! In our next episode: how does your phone pinpoint your exact location from space?"
+  }
+ ],
+ "topic": "How Smart Traffic Lights Work"
+}
